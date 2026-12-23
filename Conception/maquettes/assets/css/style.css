@@ -1403,3 +1403,293 @@ select.sp-products-control {
     font-size: 11px;
   }
 }
+
+/* =========================================
+   STOCKPILOT — FORMULAIRES ADMINISTRATION
+   ========================================= */
+
+/* Retour */
+
+.sp-form-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 19px;
+  color: #9c5b08;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.sp-form-back:hover {
+  color: var(--sp-navy);
+}
+
+/* Carte du formulaire */
+
+.sp-product-form {
+  padding: 24px;
+  border: 1px solid #cdd5e1;
+  border-radius: 12px;
+  background: #fff;
+}
+
+/* Titres des sections */
+
+.sp-form-section-title {
+  position: relative;
+  margin: 0 0 22px;
+  padding-left: 15px;
+  color: var(--sp-navy);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.5px;
+}
+
+.sp-form-section-title::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  width: 5px;
+  border-radius: 3px;
+  background: var(--sp-amber);
+}
+
+/* Champs */
+
+.sp-form-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--sp-navy);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.sp-form-label > span {
+  color: #ad4236;
+}
+
+.sp-form-control {
+  min-height: 44px;
+  padding: 11px 12px;
+  border: 1px solid #c3ccdc;
+  border-radius: 7px;
+  background-color: #fff;
+  color: var(--sp-text);
+  font-family: inherit;
+  font-size: 12px;
+}
+
+select.sp-form-control {
+  padding-right: 35px;
+}
+
+textarea.sp-form-control {
+  min-height: 115px;
+  line-height: 1.8;
+  resize: vertical;
+}
+
+.sp-form-control::placeholder {
+  color: #858c9a;
+}
+
+.sp-form-control:focus {
+  border-color: var(--sp-navy);
+  box-shadow: 0 0 0 3px rgb(23 43 77 / 8%);
+}
+
+.sp-form-help {
+  margin: 7px 0 0;
+  color: var(--sp-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.sp-product-threshold-help {
+  margin: -8px 0 0;
+}
+
+/* Colonne photo */
+
+.sp-product-photo-optional {
+  margin: -17px 0 20px;
+  padding-left: 15px;
+  color: var(--sp-muted);
+  font-size: 11px;
+}
+
+/* Champ fichier */
+
+.sp-form-file {
+  padding: 8px 10px;
+  font-size: 10px;
+}
+
+.sp-form-file::file-selector-button {
+  margin: -8px 9px -8px -10px;
+  padding: 12px 10px;
+  border: 0;
+  border-right: 1px solid #c3ccdc;
+  background: #edf1f7;
+  color: var(--sp-navy);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sp-form-file::file-selector-button:hover {
+  background: #e2e9f3;
+}
+
+/* Aperçu */
+
+.sp-product-photo-preview {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 255px);
+  aspect-ratio: 1;
+  margin: 22px auto 0;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #e2eaf5;
+}
+
+.sp-product-photo-preview > i {
+  color: var(--sp-navy);
+  font-size: 61px;
+}
+
+.sp-product-photo-preview > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sp-product-photo-preview > img[hidden],
+.sp-product-photo-preview > i[hidden] {
+  display: none;
+}
+
+.sp-product-photo-caption {
+  margin: 11px 0 0;
+  color: var(--sp-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Information sur le stock */
+
+.sp-product-stock-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 25px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: #edf3fc;
+  color: var(--sp-navy);
+}
+
+.sp-product-stock-note > i {
+  flex-shrink: 0;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.sp-product-stock-note p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Boutons */
+
+.sp-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 23px;
+}
+
+.sp-button-outline {
+  border-color: var(--sp-navy);
+  background: #fff;
+  color: var(--sp-navy);
+}
+
+.sp-button-outline:hover {
+  background: #edf1f7;
+  color: var(--sp-navy-dark);
+}
+
+/* Message de démonstration */
+
+.sp-form-message {
+  margin: 18px 0 0;
+  padding: 12px 15px;
+  border-radius: 7px;
+  background: #edf1f7;
+  color: var(--sp-navy);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.sp-form-message[hidden] {
+  display: none;
+}
+
+/* Bureau */
+
+@media (min-width: 992px) {
+  .sp-product-photo-section {
+    padding-left: 25px;
+    border-left: 1px solid var(--sp-border);
+  }
+}
+
+/* Téléphone */
+
+@media (max-width: 767.98px) {
+  .sp-product-form {
+    padding: 20px 16px;
+  }
+
+  .sp-form-section-title {
+    font-size: 19px;
+  }
+
+  .sp-product-photo-preview {
+    width: min(100%, 250px);
+  }
+
+  .sp-product-stock-note {
+    padding: 13px;
+  }
+
+  .sp-product-stock-note p {
+    font-size: 11px;
+  }
+
+  .sp-form-actions {
+    gap: 10px;
+  }
+
+  .sp-form-actions .sp-button {
+    flex-grow: 1;
+    padding-right: 12px;
+    padding-left: 12px;
+    font-size: 11px;
+  }
+}
