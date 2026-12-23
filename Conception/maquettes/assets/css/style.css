@@ -1,0 +1,455 @@
+/* =========================================
+   STOCKPILOT — COULEURS ET BASE
+   ========================================= */
+
+:root {
+  --sp-navy: #172b4d;
+  --sp-navy-dark: #10213d;
+  --sp-amber: #e9a23b;
+  --sp-background: #f5f7fa;
+  --sp-text: #26354a;
+  --sp-muted: #737b89;
+  --sp-border: #d8dde5;
+  --sp-white: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   PAGE DE CONNEXION
+   ========================================= */
+
+.sp-login-page {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  background: var(--sp-background);
+  color: var(--sp-text);
+  font-family: "Manrope", sans-serif;
+}
+
+.sp-login-container {
+  width: min(1100px, calc(100% - 48px));
+  margin: auto;
+  padding: 28px 0;
+}
+
+/* Carte */
+
+.sp-login-card {
+  display: grid;
+  grid-template-columns: 48% 52%;
+  overflow: hidden;
+  border-radius: 17px;
+  background: var(--sp-white);
+  box-shadow: 0 15px 45px rgb(23 43 77 / 12%);
+}
+
+/* =========================================
+   PHOTO ET TEXTE
+   ========================================= */
+
+.sp-login-visual {
+  position: relative;
+  min-height: 550px;
+  overflow: hidden;
+  background: #c7ad88;
+}
+
+.sp-login-visual > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.sp-login-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 45%,
+    rgb(23 43 77 / 15%) 63%,
+    rgb(23 43 77 / 94%) 100%
+  );
+}
+
+.sp-login-caption {
+  position: absolute;
+  right: 29px;
+  bottom: 30px;
+  left: 29px;
+  z-index: 1;
+  color: var(--sp-white);
+}
+
+.sp-login-caption h2 {
+  margin: 0 0 16px;
+  font-size: clamp(25px, 2.6vw, 33px);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.8px;
+}
+
+.sp-login-accent {
+  display: block;
+  width: 44px;
+  height: 4px;
+  margin-bottom: 10px;
+  border-radius: 3px;
+  background: var(--sp-amber);
+}
+
+.sp-login-caption p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   CONTENU DU FORMULAIRE
+   ========================================= */
+
+.sp-login-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 38px 42px;
+}
+
+/* Logo */
+
+.sp-brand {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 13px;
+  margin-bottom: 32px;
+  color: var(--sp-navy);
+  text-decoration: none;
+}
+
+.sp-brand-symbol {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 57px;
+  height: 57px;
+}
+
+.sp-brand-symbol > .bi-box-seam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--sp-navy);
+  font-size: 51px;
+  line-height: 1;
+}
+
+.sp-brand-symbol > .bi-arrow-up-right {
+  position: absolute;
+  right: -3px;
+  bottom: -2px;
+  padding: 2px;
+  border-radius: 4px;
+  background: var(--sp-white);
+  color: var(--sp-amber);
+  font-size: 29px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.sp-brand-name {
+  color: var(--sp-navy);
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1.4px;
+}
+
+.sp-brand-name > span {
+  color: var(--sp-amber);
+}
+
+/* Introduction */
+
+.sp-login-eyebrow {
+  margin: 0 0 12px;
+  color: var(--sp-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.sp-login-content h1 {
+  margin: 0 0 12px;
+  color: var(--sp-navy);
+  font-size: clamp(30px, 3vw, 40px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1.2px;
+}
+
+.sp-login-intro {
+  margin: 0 0 26px;
+  color: var(--sp-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Champs */
+
+.sp-login-field {
+  margin-bottom: 21px;
+}
+
+.sp-login-field > label {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--sp-navy);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.sp-login-input {
+  min-height: 46px;
+  padding: 11px 14px;
+  border: 1px solid #bfc6d1;
+  border-radius: 7px;
+  background: var(--sp-white);
+  color: var(--sp-text);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.sp-login-input::placeholder {
+  color: #969ba5;
+}
+
+.sp-login-input:focus {
+  border-color: var(--sp-navy);
+  box-shadow: 0 0 0 3px rgb(23 43 77 / 8%);
+}
+
+/* Mot de passe */
+
+.sp-login-password {
+  position: relative;
+}
+
+.sp-login-password .sp-login-input {
+  padding-right: 48px;
+}
+
+.sp-login-eye {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 33px;
+  height: 33px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--sp-muted);
+  font-size: 19px;
+  transform: translateY(-50%);
+}
+
+.sp-login-eye:hover {
+  background: var(--sp-background);
+  color: var(--sp-navy);
+}
+
+/* Bouton */
+
+.sp-login-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 7px;
+  padding: 12px 18px;
+  border: 1px solid var(--sp-navy);
+  border-radius: 8px;
+  background: var(--sp-navy);
+  color: var(--sp-white);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.5;
+  transition: background 0.2s;
+}
+
+.sp-login-submit > i {
+  color: var(--sp-amber);
+  font-size: 22px;
+}
+
+.sp-login-submit:hover {
+  border-color: var(--sp-navy-dark);
+  background: var(--sp-navy-dark);
+}
+
+/* Note d’accès */
+
+.sp-login-access {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 24px 0 0;
+  color: var(--sp-muted);
+  font-size: 11px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.sp-login-access > i {
+  flex-shrink: 0;
+  font-size: 17px;
+}
+
+/* Message de démonstration */
+
+.sp-login-message {
+  margin: 15px 0 0;
+  padding: 11px 13px;
+  border-radius: 7px;
+  background: #edf1f7;
+  color: var(--sp-navy);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.sp-login-message[hidden] {
+  display: none;
+}
+
+/* Navigation clavier */
+
+.sp-login-page button:focus-visible {
+  outline: 2px solid var(--sp-amber);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   TABLETTE
+   ========================================= */
+
+@media (max-width: 991.98px) {
+  .sp-login-container {
+    width: min(900px, calc(100% - 40px));
+  }
+
+  .sp-login-card {
+    grid-template-columns: 45% 55%;
+  }
+
+  .sp-login-content {
+    padding: 32px 28px;
+  }
+
+  .sp-brand {
+    gap: 11px;
+  }
+
+  .sp-brand-name {
+    font-size: 31px;
+  }
+
+  .sp-brand-symbol {
+    width: 49px;
+    height: 49px;
+  }
+
+  .sp-brand-symbol > .bi-box-seam {
+    font-size: 44px;
+  }
+
+  .sp-brand-symbol > .bi-arrow-up-right {
+    font-size: 25px;
+  }
+
+  .sp-login-caption {
+    right: 23px;
+    bottom: 25px;
+    left: 23px;
+  }
+
+  .sp-login-caption h2 {
+    font-size: 27px;
+  }
+}
+
+/* =========================================
+   TÉLÉPHONE
+   ========================================= */
+
+@media (max-width: 767.98px) {
+  .sp-login-container {
+    width: min(480px, calc(100% - 32px));
+    padding: 24px 0;
+  }
+
+  .sp-login-card {
+    grid-template-columns: 1fr;
+    border-radius: 13px;
+  }
+
+  .sp-login-visual {
+    display: none;
+  }
+
+  .sp-login-content {
+    padding: 32px 25px;
+  }
+
+  .sp-brand {
+    margin-bottom: 30px;
+  }
+
+  .sp-brand-name {
+    font-size: 33px;
+  }
+
+  .sp-login-content h1 {
+    font-size: 33px;
+  }
+
+  .sp-login-intro {
+    margin-bottom: 25px;
+  }
+
+  .sp-login-access {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .sp-login-content {
+    padding: 28px 20px;
+  }
+
+  .sp-brand-name {
+    font-size: 29px;
+  }
+
+  .sp-login-content h1 {
+    font-size: 30px;
+  }
+}
