@@ -1177,3 +1177,229 @@
     font-size: 18px;
   }
 }
+
+/* =========================================
+   ADMINISTRATION — GESTION DES PRODUITS
+   ========================================= */
+
+/* Recherche et filtres */
+
+.sp-products-filters {
+  margin-bottom: 19px;
+  padding: 17px;
+  border: 1px solid #cdd5e1;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.sp-products-label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--sp-navy);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.sp-products-control {
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 1px solid #c7d0df;
+  border-radius: 7px;
+  background-color: #fff;
+  color: var(--sp-text);
+  font-family: inherit;
+  font-size: 12px;
+}
+
+select.sp-products-control {
+  padding-right: 34px;
+}
+
+.sp-products-control:focus {
+  border-color: var(--sp-navy);
+  box-shadow: 0 0 0 3px rgb(23 43 77 / 8%);
+}
+
+.sp-products-control::placeholder {
+  color: #858b97;
+}
+
+.sp-products-search {
+  position: relative;
+}
+
+.sp-products-search > i {
+  position: absolute;
+  top: 50%;
+  left: 13px;
+  color: var(--sp-muted);
+  font-size: 18px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.sp-products-search .sp-products-control {
+  padding-left: 40px;
+}
+
+/* Compteur */
+
+.sp-products-count {
+  margin: 0 0 19px;
+  color: var(--sp-muted);
+  font-size: 12px;
+}
+
+/* Tableau */
+
+.sp-products-table-wrap {
+  overflow: hidden;
+  border: 1px solid #cdd5e1;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.sp-products-table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--sp-text);
+  --bs-table-border-color: #dce2eb;
+
+  min-width: 980px;
+  font-size: 12px;
+}
+
+.sp-products-table thead th {
+  padding: 15px 17px;
+  background: #e8eef7;
+  color: var(--sp-navy);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.sp-products-table tbody td {
+  padding: 12px 17px;
+}
+
+.sp-products-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.sp-products-table tr[hidden] {
+  display: none;
+}
+
+.sp-product-row:hover {
+  background: #fafbfd;
+}
+
+/* Produit */
+
+.sp-products-identity {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 245px;
+}
+
+.sp-products-identity .sp-product-thumbnail {
+  width: 77px;
+  height: 65px;
+}
+
+.sp-product-name {
+  max-width: 220px;
+  margin: 0 0 5px;
+  color: var(--sp-navy);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.sp-product-reference {
+  margin: 0;
+  color: var(--sp-muted);
+  font-size: 11px;
+}
+
+/* Stock suffisant */
+
+.sp-badge-sufficient {
+  min-width: 96px;
+  background: #dcf4df;
+  color: #286136;
+}
+
+/* Actions */
+
+.sp-products-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+}
+
+.sp-products-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  border: 1px solid var(--sp-navy);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--sp-navy);
+  font-size: 18px;
+  line-height: 1;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.sp-products-action:hover {
+  background: #edf1f7;
+  color: var(--sp-navy-dark);
+}
+
+/* Aucun résultat */
+
+.sp-products-table td.sp-products-empty {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.sp-products-empty > i {
+  display: block;
+  margin-bottom: 12px;
+  color: #a4630c;
+  font-size: 28px;
+}
+
+.sp-products-empty p {
+  margin: 0;
+  color: var(--sp-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Adaptation */
+
+@media (max-width: 1199.98px) {
+  .sp-products-table thead th,
+  .sp-products-table tbody td {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .sp-products-filters {
+    padding: 15px;
+  }
+
+  .sp-products-control {
+    min-height: 44px;
+    font-size: 11px;
+  }
+}
