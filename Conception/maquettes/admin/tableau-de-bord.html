@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Tableau de bord — StockPilot</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="sp-admin">
+
+  <!-- SIDEBAR -->
+  <aside
+    class="sp-sidebar offcanvas-lg offcanvas-start"
+    tabindex="-1"
+    id="sidebarAdmin"
+    aria-labelledby="titreSidebar"
+  >
+    <div class="sp-sidebar-heading">
+
+      <a class="sp-sidebar-brand" href="tableau-de-bord.html">
+        <span class="sp-sidebar-symbol" aria-hidden="true">
+          <i class="bi bi-box-seam"></i>
+          <i class="bi bi-arrow-up-right"></i>
+        </span>
+
+        <span>
+          <strong id="titreSidebar">Stock<span>Pilot</span></strong>
+          <small>Administration</small>
+        </span>
+      </a>
+
+      <button
+        class="btn-close btn-close-white d-lg-none"
+        type="button"
+        data-bs-dismiss="offcanvas"
+        data-bs-target="#sidebarAdmin"
+        aria-label="Fermer le menu"
+      ></button>
+
+    </div>
+
+    <nav class="sp-sidebar-nav" aria-label="Navigation administration">
+
+      <a
+        class="sp-sidebar-link active"
+        href="tableau-de-bord.html"
+        aria-current="page"
+      >
+        <i class="bi bi-speedometer2" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="produits.html">
+        <i class="bi bi-box-seam" aria-hidden="true"></i>
+        <span>Produits</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="categories.html">
+        <i class="bi bi-layers" aria-hidden="true"></i>
+        <span>Catégories</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="fournisseurs.html">
+        <i class="bi bi-truck" aria-hidden="true"></i>
+        <span>Fournisseurs</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="historique.html">
+        <i class="bi bi-clock-history" aria-hidden="true"></i>
+        <span>Historique</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="magasiniers.html">
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Magasiniers</span>
+      </a>
+
+    </nav>
+
+    <div class="sp-sidebar-bottom">
+      <a class="sp-sidebar-link" href="profil.html">
+        <i class="bi bi-person" aria-hidden="true"></i>
+        <span>Mon profil</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="../public/connexion.html">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- PARTIE PRINCIPALE -->
+  <div class="sp-admin-main">
+
+    <!-- BARRE SUPÉRIEURE -->
+    <header class="sp-topbar">
+
+      <div class="sp-topbar-left">
+        <button
+          class="sp-menu-button d-lg-none"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#sidebarAdmin"
+          aria-controls="sidebarAdmin"
+          aria-label="Ouvrir le menu"
+        >
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <span>Administration</span>
+      </div>
+
+      <div class="sp-user">
+        <span class="sp-user-avatar" aria-hidden="true">MA</span>
+
+        <div>
+          <strong>Mehdi Amrani</strong>
+          <small>Administrateur</small>
+        </div>
+      </div>
+
+    </header>
+
+    <main class="sp-admin-content">
+
+      <!-- TITRE -->
+      <div class="sp-page-heading">
+        <div>
+          <h1>Tableau de bord</h1>
+
+          <p>
+            Une vue claire sur les fournitures de votre réserve.
+          </p>
+        </div>
+
+        <a
+          class="sp-button sp-button-primary"
+          href="ajouter-produit.html"
+        >
+          <i class="bi bi-plus-lg" aria-hidden="true"></i>
+          Ajouter un produit
+        </a>
+      </div>
+
+      <!-- STATISTIQUES -->
+      <section class="row g-3 mb-4" aria-label="Indicateurs du stock">
+
+        <div class="col-md-4">
+          <div class="sp-stat-card">
+            <span class="sp-stat-icon sp-stat-icon-products" aria-hidden="true">
+              <i class="bi bi-box-seam"></i>
+            </span>
+
+            <div>
+              <strong>24</strong>
+              <h2>Produits actifs</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="sp-stat-card">
+            <span class="sp-stat-icon sp-stat-icon-low" aria-hidden="true">
+              <i class="bi bi-exclamation-triangle"></i>
+            </span>
+
+            <div>
+              <strong>3</strong>
+              <h2>Stocks faibles</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="sp-stat-card">
+            <span class="sp-stat-icon sp-stat-icon-empty" aria-hidden="true">
+              <i class="bi bi-box"></i>
+            </span>
+
+            <div>
+              <strong>2</strong>
+              <h2>Ruptures de stock</h2>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- FOURNITURES À RÉAPPROVISIONNER -->
+      <section
+        class="sp-panel mb-4"
+        aria-labelledby="titreReapprovisionnement"
+      >
+        <div class="sp-panel-heading">
+          <h2 id="titreReapprovisionnement">
+            <span class="sp-panel-dot" aria-hidden="true"></span>
+            Fournitures à réapprovisionner
+          </h2>
+
+          <a class="sp-text-link" href="produits.html">
+            Voir les produits
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table sp-table align-middle mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Produit</th>
+                <th scope="col">Stock disponible</th>
+                <th scope="col">Seuil d’alerte</th>
+                <th scope="col" class="text-center">Situation</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td>
+                  <div class="sp-table-product">
+
+                    <span class="sp-product-thumbnail" aria-hidden="true">
+                      <i class="bi bi-box-seam"></i>
+                      <img
+                        src="../assets/images/carton-petit.png"
+                        alt=""
+                      >
+                    </span>
+
+                    <div>
+                      <a href="detail-produit.html?id=1">
+                        Carton petit format
+                      </a>
+                      <small>Réf. : CAR-001</small>
+                    </div>
+                  </div>
+                </td>
+
+                <td>12 unités</td>
+                <td>20 unités</td>
+
+                <td class="text-center">
+                  <span class="sp-badge sp-badge-low">
+                    Stock faible
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="sp-table-product">
+
+                    <span class="sp-product-thumbnail" aria-hidden="true">
+                      <i class="bi bi-box-seam"></i>
+                      <img
+                        src="../assets/images/ruban-kraft.png"
+                        alt=""
+                      >
+                    </span>
+
+                    <div>
+                      <a href="detail-produit.html?id=2">
+                        Ruban adhésif kraft
+                      </a>
+                      <small>Réf. : ADH-001</small>
+                    </div>
+                  </div>
+                </td>
+
+                <td>4 rouleaux</td>
+                <td>10 rouleaux</td>
+
+                <td class="text-center">
+                  <span class="sp-badge sp-badge-low">
+                    Stock faible
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="sp-table-product">
+
+                    <span class="sp-product-thumbnail" aria-hidden="true">
+                      <i class="bi bi-box-seam"></i>
+                      <img
+                        src="../assets/images/enveloppe-matelassee.png"
+                        alt=""
+                      >
+                    </span>
+
+                    <div>
+                      <a href="detail-produit.html?id=3">
+                        Enveloppe matelassée
+                      </a>
+                      <small>Réf. : ENV-001</small>
+                    </div>
+                  </div>
+                </td>
+
+                <td>15 unités</td>
+                <td>25 unités</td>
+
+                <td class="text-center">
+                  <span class="sp-badge sp-badge-low">
+                    Stock faible
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="sp-table-product">
+
+                    <span class="sp-product-thumbnail" aria-hidden="true">
+                      <i class="bi bi-box-seam"></i>
+                      <img
+                        src="../assets/images/papier-bulle.png"
+                        alt=""
+                      >
+                    </span>
+
+                    <div>
+                      <a href="detail-produit.html?id=4">
+                        Papier bulle
+                      </a>
+                      <small>Réf. : PRO-001</small>
+                    </div>
+                  </div>
+                </td>
+
+                <td>0 rouleau</td>
+                <td>5 rouleaux</td>
+
+                <td class="text-center">
+                  <span class="sp-badge sp-badge-empty">
+                    Rupture
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="sp-table-product">
+
+                    <span class="sp-product-thumbnail" aria-hidden="true">
+                      <i class="bi bi-box-seam"></i>
+                      <img
+                        src="../assets/images/etiquettes-fragile.png"
+                        alt=""
+                      >
+                    </span>
+
+                    <div>
+                      <a href="detail-produit.html?id=5">
+                        Étiquettes Fragile
+                      </a>
+                      <small>Réf. : ETI-001</small>
+                    </div>
+                  </div>
+                </td>
+
+                <td>0 rouleau</td>
+                <td>3 rouleaux</td>
+
+                <td class="text-center">
+                  <span class="sp-badge sp-badge-empty">
+                    Rupture
+                  </span>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- DERNIERS MOUVEMENTS -->
+      <section
+        class="sp-panel"
+        aria-labelledby="titreMouvements"
+      >
+        <div class="sp-panel-heading">
+          <h2 id="titreMouvements">
+            <span class="sp-panel-dot" aria-hidden="true"></span>
+            Derniers mouvements
+          </h2>
+
+          <a class="sp-text-link" href="historique.html">
+            Voir l’historique
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table sp-table sp-movements-table align-middle mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Produit</th>
+                <th scope="col">Type</th>
+                <th scope="col">Quantité</th>
+                <th scope="col">Magasinier</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>
+                  <time datetime="2026-12-23T09:30">
+                    23/12/2026 09:30
+                  </time>
+                </td>
+
+                <td>Carton moyen format</td>
+
+                <td>
+                  <span class="sp-badge sp-badge-entry">
+                    Entrée
+                  </span>
+                </td>
+
+                <td class="sp-quantity-entry">+50</td>
+                <td>Karim Benali</td>
+              </tr>
+
+              <tr>
+                <td>
+                  <time datetime="2026-12-23T09:10">
+                    23/12/2026 09:10
+                  </time>
+                </td>
+
+                <td>Ruban adhésif kraft</td>
+
+                <td>
+                  <span class="sp-badge sp-badge-exit">
+                    Sortie
+                  </span>
+                </td>
+
+                <td class="sp-quantity-exit">−6</td>
+                <td>Karim Benali</td>
+              </tr>
+
+              <tr>
+                <td>
+                  <time datetime="2026-12-22T15:40">
+                    22/12/2026 15:40
+                  </time>
+                </td>
+
+                <td>Enveloppe matelassée</td>
+
+                <td>
+                  <span class="sp-badge sp-badge-exit">
+                    Sortie
+                  </span>
+                </td>
+
+                <td class="sp-quantity-exit">−10</td>
+                <td>Salma Idrissi</td>
+              </tr>
+
+              <tr>
+                <td>
+                  <time datetime="2026-12-22T14:20">
+                    22/12/2026 14:20
+                  </time>
+                </td>
+
+                <td>Carton petit format</td>
+
+                <td>
+                  <span class="sp-badge sp-badge-entry">
+                    Entrée
+                  </span>
+                </td>
+
+                <td class="sp-quantity-entry">+30</td>
+                <td>Karim Benali</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="sp-admin-footer">
+        StockPilot · Administration
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Afficher une icône si une photo de produit est indisponible.
+    const photosProduits = document.querySelectorAll(
+      ".sp-product-thumbnail img"
+    );
+
+    photosProduits.forEach(function (photo) {
+      function masquerPhoto() {
+        photo.hidden = true;
+      }
+
+      photo.addEventListener("error", masquerPhoto);
+
+      if (photo.complete && photo.naturalWidth === 0) {
+        masquerPhoto();
+      }
+    });
+  </script>
+
+</body>
+</html>
