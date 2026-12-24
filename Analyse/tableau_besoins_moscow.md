@@ -49,14 +49,13 @@ Ce tableau priorise les besoins fonctionnels de StockPilot selon la méthode **M
 
 | N° | Besoin exclu | Justification |
 |---|---|---|
-| W01 | Vente de fournitures | L'application suit uniquement un usage interne, sans transaction commerciale. |
-| W02 | Paiement ou facturation | Aucune gestion financière n'est prévue dans cette version. |
-| W03 | Gestion des commandes fournisseurs | Seules les coordonnées des fournisseurs sont enregistrées, pas leurs commandes. |
-| W04 | Gestion des colis et des livraisons de l'entreprise | Hors périmètre ; l'application suit uniquement les fournitures d'emballage, pas l'activité d'expédition elle-même. |
-| W05 | Demandes de fournitures en ligne par les employés | Les employés ne possèdent pas de compte dans l'application. |
-| W06 | Compte pour les fournisseurs ou les équipes | Seuls l'administrateur et les magasiniers disposent d'un compte. |
-| W07 | Gestion de plusieurs entrepôts | Cette version concerne une seule réserve. |
-| W08 | Suivi des quantités partielles d'un rouleau ou d'un paquet | Les quantités sont toujours suivies en unités entières. |
-| W09 | Gestion des lots ou des dates de péremption | Non prévue pour ce type de fournitures. |
-| W10 | Lecture de codes-barres | Non prévue dans cette version. |
-| W11 | Notifications automatiques par e-mail ou SMS | Non prévues dans cette version. |
+| W01 | Paiement, facturation ou gestion des prix de vente | Aucune gestion financière n'est prévue dans cette version ; seul le mouvement de stock est enregistré. |
+| W02 | Gestion des commandes fournisseurs | Seules les coordonnées des fournisseurs sont enregistrées, pas leurs commandes. |
+| W03 | Gestion des commandes clients et des livraisons expédiées | Hors périmètre ; l'application suit uniquement le stock, pas le suivi des commandes ou des colis expédiés. |
+| W04 | Demandes de produits en ligne par les clients | Aucune boutique en ligne n'est prévue ; les clients ne possèdent pas de compte dans l'application. |
+| W05 | Compte pour les fournisseurs ou les clients | Seuls l'administrateur et les magasiniers disposent d'un compte. |
+| W06 | Gestion de plusieurs entrepôts | Cette version concerne une seule réserve. |
+| W07 | Suivi des quantités partielles d'un rouleau ou d'un paquet | Les quantités sont toujours suivies en unités entières. |
+| W08 | Gestion des lots ou des dates de péremption | Non prévue pour ce type de fournitures. |
+| W09 | Lecture de codes-barres | Non prévue dans cette version. |
+| W10 | Notifications automatiques par e-mail ou SMS | Non prévues dans cette version. |

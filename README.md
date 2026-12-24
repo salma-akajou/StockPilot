@@ -2,7 +2,7 @@
 
 StockPilot est une application web de gestion du stock des fournitures d’une entreprise.
 
-Le projet prend pour contexte une entreprise de préparation et d’expédition de colis. L’application permet de suivre les fournitures d’emballage utilisées par ses employés : cartons, enveloppes, rouleaux de ruban adhésif, papier bulle et paquets d’étiquettes.
+Le projet prend pour contexte une entreprise spécialisée dans la vente de fournitures d’emballage : cartons, enveloppes, rouleaux de ruban adhésif, papier bulle et paquets d’étiquettes. L’application permet de suivre les produits qu’elle achète à ses fournisseurs pour les revendre à ses clients.
 
 Elle centralise les fiches des produits, les fournisseurs, les quantités disponibles et l’historique des entrées et des sorties.
 
@@ -14,7 +14,7 @@ Deux profils utilisent l’application : l’administrateur, qui organise les do
 - Classer les produits par catégorie.
 - Consulter les quantités disponibles.
 - Enregistrer les fournitures reçues dans la réserve.
-- Enregistrer les fournitures distribuées aux employés.
+- Enregistrer les produits vendus aux clients.
 - Mettre à jour automatiquement le stock après chaque mouvement.
 - Empêcher les sorties supérieures à la quantité disponible.
 - Repérer les produits en stock faible ou en rupture.
@@ -87,13 +87,13 @@ Il peut :
 
 Le magasinier ne peut pas modifier les fiches des produits, gérer les catégories, gérer les fournisseurs ou créer des comptes utilisateurs.
 
-### Fournisseurs et employés de l’entreprise
+### Fournisseurs et clients
 
-Les fournisseurs livrent les fournitures. Leurs coordonnées sont enregistrées par l’administrateur, mais ils ne disposent pas de compte de connexion.
+Les fournisseurs livrent les produits. Leurs coordonnées sont enregistrées par l’administrateur, mais ils ne disposent pas de compte de connexion.
 
-Les employés utilisent les fournitures distribuées par le magasinier. Ils ne disposent pas non plus de compte dans l’application.
+Les clients achètent les produits auprès du magasinier. Ils ne disposent pas non plus de compte dans l’application.
 
-Le destinataire d’une sortie peut être précisé dans son motif, par exemple : « Fournitures remises à l’équipe de préparation des colis ».
+Le client concerné par une sortie peut être précisé dans son motif, par exemple : « Vente à un client professionnel ».
 
 ## Fonctionnalités principales
 
@@ -226,16 +226,16 @@ La quantité ne se renseigne pas directement dans le formulaire de création du 
 
 ### Enregistrement d’une sortie
 
-Une sortie correspond à la distribution de fournitures aux employés.
+Une sortie correspond à la vente de produits à un client.
 
 Le magasinier renseigne :
 
 - Le produit.
-- La quantité distribuée.
+- La quantité vendue.
 - Le motif de la sortie.
 - Une remarque facultative.
 
-Exemple de motif : « Fournitures remises à l’équipe de préparation ».
+Exemple de motif : « Vente à un client professionnel ».
 
 La date, l’heure et l’auteur sont enregistrés automatiquement.
 
@@ -244,7 +244,7 @@ Une sortie diminue la quantité disponible.
 **Exemple :**
 
 - Stock avant la sortie : 50 cartons.
-- Quantité distribuée : 12 cartons.
+- Quantité vendue : 12 cartons.
 - Stock après la sortie : 38 cartons.
 
 Aucun fournisseur n’est associé à une sortie.
@@ -313,7 +313,7 @@ Une erreur est corrigée par un nouveau mouvement de sens inverse, accompagné d
 
 **Exemple :**
 
-Une sortie de 8 cartons a été saisie alors que seulement 5 cartons ont été distribués.
+Une sortie de 8 cartons a été saisie alors que seulement 5 cartons ont été vendus.
 
 Le magasinier enregistre une entrée de 3 cartons avec un motif précisant l’erreur corrigée.
 
@@ -385,12 +385,11 @@ Cette version concerne une seule entreprise et une seule réserve.
 
 Elle ne prévoit pas :
 
-- De vente de fournitures.
-- De paiement ou de facturation.
+- De paiement, de facturation ou de gestion des prix de vente.
 - De gestion des commandes fournisseurs.
-- De gestion des colis et des livraisons de l’entreprise.
-- De demandes de fournitures en ligne par les employés.
-- De compte pour les fournisseurs ou les équipes.
+- De gestion des colis et des livraisons expédiés aux clients.
+- De demandes de produits en ligne par les clients.
+- De compte pour les fournisseurs ou les clients.
 - De gestion de plusieurs entrepôts.
 - De suivi des quantités partielles d’un rouleau ou d’un paquet.
 - De gestion des lots ou des dates de péremption.
@@ -424,7 +423,7 @@ Les pages communes utilisent une structure cohérente. Les boutons et les accès
 | Page | Contenu |
 |---|---|
 | Enregistrer une entrée | Produit, quantité, fournisseur éventuel, motif et remarque |
-| Enregistrer une sortie | Produit, quantité disponible, quantité distribuée, motif et remarque |
+| Enregistrer une sortie | Produit, quantité disponible, quantité vendue, motif et remarque |
 
 ### Pages réservées à l’administrateur
 
@@ -445,7 +444,7 @@ L’archivage, la réactivation et la suppression autorisée des produits sont a
 
 - L’application concerne une seule entreprise et une seule réserve.
 - Les comptes possèdent le rôle administrateur ou magasinier.
-- Les fournisseurs et les équipes de l’entreprise ne possèdent pas de compte.
+- Les fournisseurs et les clients ne possèdent pas de compte.
 - Une adresse e-mail ne peut être utilisée que par un seul compte.
 - Seuls les utilisateurs actifs peuvent accéder à l’application.
 - L’administrateur gère les données de référence et les comptes.
@@ -505,7 +504,7 @@ L’archivage, la réactivation et la suppression autorisée des produits sont a
 5. Le magasinier se connecte avec son compte.
 6. Il réceptionne 100 cartons et enregistre une entrée de 100.
 7. La quantité disponible passe à 100.
-8. Il remet 30 cartons aux employés et enregistre une sortie de 30.
+8. Il vend 30 cartons à un client et enregistre une sortie de 30.
 9. La quantité disponible passe à 70.
 10. L’administrateur consulte le stock et retrouve les deux opérations dans l’historique.
 11. Lorsque le stock atteint 20 cartons ou moins, le produit apparaît en stock faible.
