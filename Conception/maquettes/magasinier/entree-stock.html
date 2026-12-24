@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Enregistrer une entrée — StockPilot</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="sp-admin sp-warehouse">
+
+  <!-- SIDEBAR -->
+  <aside
+    class="sp-sidebar offcanvas-lg offcanvas-start"
+    tabindex="-1"
+    id="sidebarMagasinier"
+    aria-labelledby="titreSidebar"
+  >
+    <div class="sp-sidebar-heading">
+
+      <a class="sp-sidebar-brand" href="tableau-de-bord.html">
+        <span class="sp-sidebar-symbol" aria-hidden="true">
+          <i class="bi bi-box-seam"></i>
+          <i class="bi bi-arrow-up-right"></i>
+        </span>
+
+        <span>
+          <strong id="titreSidebar">Stock<span>Pilot</span></strong>
+          <small>Espace magasinier</small>
+        </span>
+      </a>
+
+      <button
+        class="btn-close btn-close-white d-lg-none"
+        type="button"
+        data-bs-dismiss="offcanvas"
+        data-bs-target="#sidebarMagasinier"
+        aria-label="Fermer le menu"
+      ></button>
+
+    </div>
+
+    <nav class="sp-sidebar-nav" aria-label="Navigation magasinier">
+
+      <a class="sp-sidebar-link" href="tableau-de-bord.html">
+        <i class="bi bi-house-door" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="produits.html">
+        <i class="bi bi-box-seam" aria-hidden="true"></i>
+        <span>Produits</span>
+      </a>
+
+      <a
+        class="sp-sidebar-link active"
+        href="entree-stock.html"
+        aria-current="page"
+      >
+        <i class="bi bi-box-arrow-in-down" aria-hidden="true"></i>
+        <span>Entrée de stock</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="sortie-stock.html">
+        <i class="bi bi-box-arrow-up" aria-hidden="true"></i>
+        <span>Sortie de stock</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="historique.html">
+        <i class="bi bi-clock-history" aria-hidden="true"></i>
+        <span>Historique</span>
+      </a>
+
+    </nav>
+
+    <div class="sp-sidebar-bottom">
+      <a class="sp-sidebar-link" href="../public/connexion.html">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ESPACE PRINCIPAL -->
+  <div class="sp-admin-main">
+
+    <header class="sp-topbar">
+
+      <div class="sp-topbar-left">
+        <button
+          type="button"
+          class="sp-menu-button d-lg-none"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#sidebarMagasinier"
+          aria-controls="sidebarMagasinier"
+          aria-label="Ouvrir le menu"
+        >
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <span>Espace magasinier</span>
+      </div>
+
+      <div class="sp-user">
+        <span class="sp-user-avatar" aria-hidden="true">KB</span>
+
+        <div>
+          <strong>Karim Benali</strong>
+          <small>Magasinier</small>
+        </div>
+      </div>
+
+    </header>
+
+    <main class="sp-admin-content">
+
+      <div class="sp-page-heading">
+        <div>
+          <h1>Enregistrer une entrée</h1>
+          <p>
+            Ajoutez au stock les fournitures reçues dans votre réserve.
+          </p>
+        </div>
+      </div>
+
+      <!-- FORMULAIRE -->
+      <section class="sp-movement-card" aria-labelledby="entryTitle">
+
+        <h2 id="entryTitle" class="sp-movement-title">
+          Informations de l’entrée
+        </h2>
+
+        <form id="entryForm">
+
+          <div class="row g-4">
+
+            <!-- PRODUIT -->
+            <div class="col-12">
+              <label for="produit" class="sp-form-label">
+                Produit <span aria-hidden="true">*</span>
+              </label>
+
+              <select
+                id="produit"
+                name="id_produit"
+                class="form-select sp-form-control"
+                aria-describedby="stockActuel"
+                required
+              >
+                <option value="">Choisir un produit</option>
+
+                <option
+                  value="1"
+                  data-stock="12"
+                  data-unite="unités"
+                  selected
+                >
+                  Carton petit format — CAR-001
+                </option>
+
+                <option value="2" data-stock="4" data-unite="rouleaux">
+                  Ruban adhésif kraft — ADH-001
+                </option>
+
+                <option value="3" data-stock="15" data-unite="unités">
+                  Enveloppe matelassée — ENV-001
+                </option>
+
+                <option value="4" data-stock="0" data-unite="rouleaux">
+                  Papier bulle — PRO-001
+                </option>
+
+                <option value="5" data-stock="0" data-unite="rouleaux">
+                  Étiquettes Fragile — ETI-001
+                </option>
+
+                <option value="6" data-stock="80" data-unite="unités">
+                  Carton moyen format — CAR-002
+                </option>
+              </select>
+
+              <p
+                class="sp-movement-stock"
+                id="stockActuel"
+                aria-live="polite"
+              >
+                Quantité disponible : 12 unités
+              </p>
+            </div>
+
+            <!-- QUANTITÉ -->
+            <div class="col-md-6">
+              <label for="quantite" class="sp-form-label">
+                Quantité reçue <span aria-hidden="true">*</span>
+              </label>
+
+              <input
+                type="number"
+                id="quantite"
+                name="quantite"
+                class="form-control sp-form-control"
+                min="1"
+                step="1"
+                value="50"
+                required
+              >
+            </div>
+
+            <!-- FOURNISSEUR FACULTATIF -->
+            <div class="col-md-6">
+              <label for="fournisseur" class="sp-form-label">
+                Fournisseur
+                <span class="sp-movement-optional">(facultatif)</span>
+              </label>
+
+              <select
+                id="fournisseur"
+                name="id_fournisseur"
+                class="form-select sp-form-control"
+              >
+                <option value="">Non renseigné</option>
+                <option value="1" selected>EmbalPro</option>
+                <option value="2">Carton Direct</option>
+                <option value="3">Pack &amp; Protection</option>
+                <option value="4">Étiq’Services</option>
+              </select>
+            </div>
+
+            <!-- MOTIF -->
+            <div class="col-12">
+              <label for="motif" class="sp-form-label">
+                Motif <span aria-hidden="true">*</span>
+              </label>
+
+              <input
+                type="text"
+                id="motif"
+                name="motif"
+                class="form-control sp-form-control"
+                value="Réapprovisionnement"
+                placeholder="Ex. : Réapprovisionnement"
+                required
+              >
+            </div>
+
+            <!-- REMARQUE -->
+            <div class="col-12">
+              <label for="remarque" class="sp-form-label">
+                Remarque
+                <span class="sp-movement-optional">(facultatif)</span>
+              </label>
+
+              <textarea
+                id="remarque"
+                name="remarque"
+                class="form-control sp-form-control"
+                rows="3"
+                placeholder="Une précision sur cette réception..."
+              ></textarea>
+            </div>
+
+          </div>
+
+          <!-- ACTIONS -->
+          <div class="sp-movement-bottom">
+
+            <p class="sp-movement-required">
+              <span aria-hidden="true">*</span> Champs obligatoires
+            </p>
+
+            <div class="sp-movement-buttons">
+              <a
+                href="tableau-de-bord.html"
+                class="sp-button sp-button-outline"
+              >
+                Annuler
+              </a>
+
+              <button type="submit" class="sp-button sp-button-primary">
+                <i class="bi bi-check2" aria-hidden="true"></i>
+                Enregistrer l’entrée
+              </button>
+            </div>
+
+          </div>
+
+          <p
+            id="entryMessage"
+            class="sp-movement-message"
+            role="status"
+            hidden
+          ></p>
+
+        </form>
+      </section>
+
+      <footer class="sp-admin-footer">
+        StockPilot · Espace magasinier
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const produit = document.getElementById("produit");
+    const stockActuel = document.getElementById("stockActuel");
+    const formulaire = document.getElementById("entryForm");
+    const message = document.getElementById("entryMessage");
+
+    // Afficher la quantité du produit sélectionné.
+    function afficherStock() {
+      const option = produit.options[produit.selectedIndex];
+
+      if (produit.value === "") {
+        stockActuel.textContent =
+          "Sélectionnez un produit pour connaître sa quantité disponible.";
+        return;
+      }
+
+      stockActuel.textContent =
+        "Quantité disponible : " +
+        option.dataset.stock +
+        " " +
+        option.dataset.unite;
+    }
+
+    produit.addEventListener("change", afficherStock);
+
+    // Démonstration uniquement : aucun mouvement n’est enregistré.
+    formulaire.addEventListener("submit", function (evenement) {
+      evenement.preventDefault();
+
+      message.textContent =
+        "Maquette : le formulaire est valide. L’entrée sera enregistrée lors du développement PHP.";
+
+      message.hidden = false;
+    });
+  </script>
+
+</body>
+</html>
