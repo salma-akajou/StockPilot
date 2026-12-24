@@ -2227,3 +2227,264 @@ textarea.sp-form-control {
     padding-left: 10px;
   }
 }
+
+/* =========================================
+   STOCKPILOT — GESTION DES FOURNISSEURS
+   ========================================= */
+
+/* Recherche */
+
+.sp-suppliers-search {
+  position: relative;
+  margin-bottom: 23px;
+}
+
+.sp-suppliers-search > i {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  color: var(--sp-muted);
+  font-size: 19px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.sp-suppliers-search .form-control {
+  min-height: 46px;
+  padding: 11px 15px 11px 44px;
+  border: 1px solid #c3ccdc;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--sp-text);
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.sp-suppliers-search .form-control:focus {
+  border-color: var(--sp-navy);
+  box-shadow: 0 0 0 3px rgb(23 43 77 / 8%);
+}
+
+.sp-suppliers-search .form-control::placeholder {
+  color: #858c9a;
+}
+
+/* Compteur */
+
+.sp-suppliers-count {
+  margin: 0 0 18px;
+  color: var(--sp-muted);
+  font-size: 12px;
+}
+
+/* Tableau */
+
+.sp-suppliers-table-wrap {
+  overflow: hidden;
+  border: 1px solid #cdd5e1;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.sp-suppliers-table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--sp-text);
+  --bs-table-border-color: #dce2eb;
+
+  min-width: 960px;
+  font-size: 12px;
+}
+
+.sp-suppliers-table thead th {
+  padding: 15px 17px;
+  background: #e8eef7;
+  color: var(--sp-navy);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.sp-suppliers-table tbody td {
+  padding: 21px 17px;
+  line-height: 1.8;
+}
+
+.sp-suppliers-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.sp-suppliers-table tr[hidden] {
+  display: none;
+}
+
+.sp-supplier-row:hover {
+  background: #fafbfd;
+}
+
+.sp-suppliers-table td.sp-supplier-name {
+  color: var(--sp-navy);
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.sp-supplier-contact {
+  white-space: nowrap;
+}
+
+/* Coordonnées */
+
+.sp-supplier-coordinates {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.sp-supplier-email,
+.sp-supplier-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  line-height: 1.6;
+  text-decoration: none;
+}
+
+.sp-supplier-email {
+  color: #9c5b08;
+}
+
+.sp-supplier-email > span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sp-supplier-phone {
+  color: var(--sp-navy);
+  white-space: nowrap;
+}
+
+.sp-supplier-email > i,
+.sp-supplier-phone > i {
+  flex-shrink: 0;
+  color: var(--sp-navy);
+  font-size: 16px;
+}
+
+.sp-supplier-email:hover,
+.sp-supplier-phone:hover {
+  color: var(--sp-navy);
+}
+
+.sp-supplier-address {
+  min-width: 155px;
+}
+
+/* Actions */
+
+.sp-supplier-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.sp-supplier-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  border: 1px solid var(--sp-navy);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--sp-navy);
+  font-size: 18px;
+  line-height: 1;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.sp-supplier-action:hover:not(:disabled) {
+  background: #edf1f7;
+  color: var(--sp-navy-dark);
+}
+
+.sp-supplier-delete {
+  border-color: #b54141;
+  color: #b54141;
+}
+
+.sp-supplier-delete:hover:not(:disabled) {
+  background: #fff0f0;
+  color: #b54141;
+}
+
+.sp-supplier-action:disabled {
+  border-color: #cbd0d9;
+  background: #f8f9fb;
+  color: #b2b7c1;
+  cursor: not-allowed;
+}
+
+/* Note */
+
+.sp-suppliers-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 21px 0 0;
+  color: var(--sp-muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.sp-suppliers-note > i {
+  flex-shrink: 0;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+/* Aucun résultat */
+
+.sp-suppliers-table td.sp-suppliers-empty {
+  padding: 38px 20px;
+  text-align: center;
+}
+
+.sp-suppliers-empty > i {
+  display: block;
+  margin-bottom: 12px;
+  color: #9c5b08;
+  font-size: 27px;
+}
+
+.sp-suppliers-empty p {
+  margin: 0;
+  color: var(--sp-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Adaptation */
+
+@media (max-width: 1199.98px) {
+  .sp-suppliers-table thead th,
+  .sp-suppliers-table tbody td {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .sp-suppliers-search .form-control {
+    font-size: 11px;
+  }
+
+  .sp-suppliers-note {
+    font-size: 10px;
+  }
+}

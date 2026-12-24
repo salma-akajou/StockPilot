@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Gestion des fournisseurs — StockPilot</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="sp-admin">
+
+  <!-- SIDEBAR -->
+  <aside
+    class="sp-sidebar offcanvas-lg offcanvas-start"
+    tabindex="-1"
+    id="sidebarAdmin"
+    aria-labelledby="titreSidebar"
+  >
+    <div class="sp-sidebar-heading">
+
+      <a class="sp-sidebar-brand" href="tableau-de-bord.html">
+        <span class="sp-sidebar-symbol" aria-hidden="true">
+          <i class="bi bi-box-seam"></i>
+          <i class="bi bi-arrow-up-right"></i>
+        </span>
+
+        <span>
+          <strong id="titreSidebar">Stock<span>Pilot</span></strong>
+          <small>Administration</small>
+        </span>
+      </a>
+
+      <button
+        class="btn-close btn-close-white d-lg-none"
+        type="button"
+        data-bs-dismiss="offcanvas"
+        data-bs-target="#sidebarAdmin"
+        aria-label="Fermer le menu"
+      ></button>
+
+    </div>
+
+    <nav class="sp-sidebar-nav" aria-label="Navigation administration">
+
+      <a class="sp-sidebar-link" href="tableau-de-bord.html">
+        <i class="bi bi-speedometer2" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="produits.html">
+        <i class="bi bi-box-seam" aria-hidden="true"></i>
+        <span>Produits</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="categories.html">
+        <i class="bi bi-layers" aria-hidden="true"></i>
+        <span>Catégories</span>
+      </a>
+
+      <a
+        class="sp-sidebar-link active"
+        href="fournisseurs.html"
+        aria-current="page"
+      >
+        <i class="bi bi-truck" aria-hidden="true"></i>
+        <span>Fournisseurs</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="historique.html">
+        <i class="bi bi-clock-history" aria-hidden="true"></i>
+        <span>Historique</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="magasiniers.html">
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Magasiniers</span>
+      </a>
+
+    </nav>
+
+    <div class="sp-sidebar-bottom">
+      <a class="sp-sidebar-link" href="profil.html">
+        <i class="bi bi-person" aria-hidden="true"></i>
+        <span>Mon profil</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="../public/connexion.html">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <div class="sp-admin-main">
+
+    <!-- BARRE SUPÉRIEURE -->
+    <header class="sp-topbar">
+
+      <div class="sp-topbar-left">
+        <button
+          class="sp-menu-button d-lg-none"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#sidebarAdmin"
+          aria-controls="sidebarAdmin"
+          aria-label="Ouvrir le menu"
+        >
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <span>Administration</span>
+      </div>
+
+      <div class="sp-user">
+        <span class="sp-user-avatar" aria-hidden="true">MA</span>
+
+        <div>
+          <strong>Mehdi Amrani</strong>
+          <small>Administrateur</small>
+        </div>
+      </div>
+
+    </header>
+
+    <main class="sp-admin-content">
+
+      <!-- TITRE -->
+      <div class="sp-page-heading">
+        <div>
+          <h1>Gestion des fournisseurs</h1>
+
+          <p>
+            Retrouvez les coordonnées de vos fournisseurs de fournitures.
+          </p>
+        </div>
+
+        <a
+          class="sp-button sp-button-primary"
+          href="ajouter-fournisseur.html"
+        >
+          <i class="bi bi-plus-lg" aria-hidden="true"></i>
+          Ajouter un fournisseur
+        </a>
+      </div>
+
+      <!-- RECHERCHE -->
+      <div class="sp-suppliers-search">
+        <label class="visually-hidden" for="rechercheFournisseur">
+          Rechercher une entreprise, un contact ou un e-mail
+        </label>
+
+        <i class="bi bi-search" aria-hidden="true"></i>
+
+        <input
+          class="form-control"
+          type="search"
+          id="rechercheFournisseur"
+          placeholder="Rechercher une entreprise, un contact ou un e-mail..."
+          aria-controls="tableauFournisseurs"
+        >
+      </div>
+
+      <p
+        class="sp-suppliers-count"
+        id="compteurFournisseurs"
+        role="status"
+        aria-atomic="true"
+      >
+        4 fournisseurs
+      </p>
+
+      <!-- TABLEAU -->
+      <div class="sp-suppliers-table-wrap">
+        <div class="table-responsive">
+          <table
+            class="table sp-suppliers-table align-middle mb-0"
+            id="tableauFournisseurs"
+          >
+            <thead>
+              <tr>
+                <th scope="col">Entreprise</th>
+                <th scope="col">Contact</th>
+                <th scope="col">Coordonnées</th>
+                <th scope="col">Adresse</th>
+                <th scope="col" class="text-center">Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="listeFournisseurs">
+
+              <!-- FOURNISSEUR 1 -->
+              <tr class="sp-supplier-row" data-supprimable="false">
+                <td class="sp-supplier-name">EmbalPro</td>
+
+                <td class="sp-supplier-contact">Nadia Benali</td>
+
+                <td>
+                  <div class="sp-supplier-coordinates">
+                    <a
+                      class="sp-supplier-email"
+                      href="mailto:contact@embalpro.example"
+                    >
+                      <i class="bi bi-envelope" aria-hidden="true"></i>
+                      <span>contact@embalpro.example</span>
+                    </a>
+
+                    <a
+                      class="sp-supplier-phone"
+                      href="tel:+33184001020"
+                    >
+                      <i class="bi bi-telephone" aria-hidden="true"></i>
+                      01 84 00 10 20
+                    </a>
+                  </div>
+                </td>
+
+                <td class="sp-supplier-address">
+                  12, rue des Ateliers<br>
+                  Lyon
+                </td>
+
+                <td>
+                  <div class="sp-supplier-actions">
+                    <a
+                      class="sp-supplier-action"
+                      href="modifier-fournisseur.html?id=1"
+                      aria-label="Modifier EmbalPro"
+                      title="Modifier"
+                    >
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+
+                    <button
+                      class="sp-supplier-action sp-supplier-delete"
+                      type="button"
+                      disabled
+                      aria-label="Suppression indisponible : EmbalPro possède des entrées de stock"
+                      title="Fournisseur associé à des entrées de stock"
+                    >
+                      <i class="bi bi-trash3" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- FOURNISSEUR 2 -->
+              <tr class="sp-supplier-row" data-supprimable="false">
+                <td class="sp-supplier-name">Carton Direct</td>
+
+                <td class="sp-supplier-contact">Hugo Martin</td>
+
+                <td>
+                  <div class="sp-supplier-coordinates">
+                    <a
+                      class="sp-supplier-email"
+                      href="mailto:contact@cartondirect.example"
+                    >
+                      <i class="bi bi-envelope" aria-hidden="true"></i>
+                      <span>contact@cartondirect.example</span>
+                    </a>
+
+                    <a
+                      class="sp-supplier-phone"
+                      href="tel:+33184002030"
+                    >
+                      <i class="bi bi-telephone" aria-hidden="true"></i>
+                      01 84 00 20 30
+                    </a>
+                  </div>
+                </td>
+
+                <td class="sp-supplier-address">
+                  8, avenue du Commerce<br>
+                  Nantes
+                </td>
+
+                <td>
+                  <div class="sp-supplier-actions">
+                    <a
+                      class="sp-supplier-action"
+                      href="modifier-fournisseur.html?id=2"
+                      aria-label="Modifier Carton Direct"
+                      title="Modifier"
+                    >
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+
+                    <button
+                      class="sp-supplier-action sp-supplier-delete"
+                      type="button"
+                      disabled
+                      aria-label="Suppression indisponible : Carton Direct possède des entrées de stock"
+                      title="Fournisseur associé à des entrées de stock"
+                    >
+                      <i class="bi bi-trash3" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- FOURNISSEUR 3 -->
+              <tr class="sp-supplier-row" data-supprimable="false">
+                <td class="sp-supplier-name">Pack &amp; Protection</td>
+
+                <td class="sp-supplier-contact">Leïla Amrani</td>
+
+                <td>
+                  <div class="sp-supplier-coordinates">
+                    <a
+                      class="sp-supplier-email"
+                      href="mailto:contact@packprotection.example"
+                    >
+                      <i class="bi bi-envelope" aria-hidden="true"></i>
+                      <span>contact@packprotection.example</span>
+                    </a>
+
+                    <a
+                      class="sp-supplier-phone"
+                      href="tel:+33184003040"
+                    >
+                      <i class="bi bi-telephone" aria-hidden="true"></i>
+                      01 84 00 30 40
+                    </a>
+                  </div>
+                </td>
+
+                <td class="sp-supplier-address">
+                  25, rue des Entreprises<br>
+                  Bordeaux
+                </td>
+
+                <td>
+                  <div class="sp-supplier-actions">
+                    <a
+                      class="sp-supplier-action"
+                      href="modifier-fournisseur.html?id=3"
+                      aria-label="Modifier Pack et Protection"
+                      title="Modifier"
+                    >
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+
+                    <button
+                      class="sp-supplier-action sp-supplier-delete"
+                      type="button"
+                      disabled
+                      aria-label="Suppression indisponible : ce fournisseur possède des entrées de stock"
+                      title="Fournisseur associé à des entrées de stock"
+                    >
+                      <i class="bi bi-trash3" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- FOURNISSEUR 4 -->
+              <tr class="sp-supplier-row" data-supprimable="true">
+                <td class="sp-supplier-name">Étiq’Services</td>
+
+                <td class="sp-supplier-contact">Sami Laurent</td>
+
+                <td>
+                  <div class="sp-supplier-coordinates">
+                    <a
+                      class="sp-supplier-email"
+                      href="mailto:contact@etiqservices.example"
+                    >
+                      <i class="bi bi-envelope" aria-hidden="true"></i>
+                      <span>contact@etiqservices.example</span>
+                    </a>
+
+                    <a
+                      class="sp-supplier-phone"
+                      href="tel:+33184004050"
+                    >
+                      <i class="bi bi-telephone" aria-hidden="true"></i>
+                      01 84 00 40 50
+                    </a>
+                  </div>
+                </td>
+
+                <td class="sp-supplier-address">
+                  6, allée des Artisans<br>
+                  Toulouse
+                </td>
+
+                <td>
+                  <div class="sp-supplier-actions">
+                    <a
+                      class="sp-supplier-action"
+                      href="modifier-fournisseur.html?id=4"
+                      aria-label="Modifier Étiq’Services"
+                      title="Modifier"
+                    >
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+
+                    <button
+                      class="sp-supplier-action sp-supplier-delete"
+                      type="button"
+                      aria-label="Supprimer Étiq’Services"
+                      title="Supprimer"
+                    >
+                      <i class="bi bi-trash3" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- AUCUN RÉSULTAT -->
+              <tr id="aucunFournisseur" hidden>
+                <td colspan="5" class="sp-suppliers-empty">
+                  <i class="bi bi-search" aria-hidden="true"></i>
+                  <p>Aucun fournisseur ne correspond à votre recherche.</p>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p class="sp-suppliers-note">
+        <i class="bi bi-info-circle" aria-hidden="true"></i>
+        Un fournisseur associé à une entrée de stock
+        ne peut pas être supprimé.
+      </p>
+
+      <p
+        class="sp-form-message"
+        id="messageFournisseurs"
+        role="status"
+        hidden
+      ></p>
+
+      <footer class="sp-admin-footer">
+        StockPilot · Administration
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const recherche = document.getElementById("rechercheFournisseur");
+    const liste = document.getElementById("listeFournisseurs");
+    const compteur = document.getElementById("compteurFournisseurs");
+    const aucunFournisseur = document.getElementById("aucunFournisseur");
+    const message = document.getElementById("messageFournisseurs");
+
+    function normaliser(texte) {
+      return texte
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    function filtrerFournisseurs() {
+      const texteRecherche = normaliser(recherche.value);
+      const lignes = liste.querySelectorAll(".sp-supplier-row");
+
+      let nombreVisible = 0;
+
+      lignes.forEach(function (ligne) {
+        const entreprise = ligne.querySelector(
+          ".sp-supplier-name"
+        ).textContent;
+
+        const contact = ligne.querySelector(
+          ".sp-supplier-contact"
+        ).textContent;
+
+        const email = ligne.querySelector(
+          ".sp-supplier-email span"
+        ).textContent;
+
+        const correspond = normaliser(
+          entreprise + " " + contact + " " + email
+        ).includes(texteRecherche);
+
+        ligne.hidden = !correspond;
+
+        if (correspond) {
+          nombreVisible++;
+        }
+      });
+
+      compteur.textContent =
+        nombreVisible +
+        (nombreVisible === 1 ? " fournisseur" : " fournisseurs");
+
+      aucunFournisseur.hidden = nombreVisible > 0;
+    }
+
+    recherche.addEventListener("input", filtrerFournisseurs);
+
+    // Suppression visuelle pour la maquette uniquement.
+    document.querySelectorAll(".sp-supplier-delete")
+      .forEach(function (bouton) {
+        bouton.addEventListener("click", function () {
+          const ligne = bouton.closest(".sp-supplier-row");
+
+          if (ligne.dataset.supprimable !== "true") {
+            return;
+          }
+
+          const nom = ligne.querySelector(
+            ".sp-supplier-name"
+          ).textContent.trim();
+
+          if (!window.confirm("Supprimer le fournisseur " + nom + " ?")) {
+            return;
+          }
+
+          ligne.remove();
+          filtrerFournisseurs();
+
+          message.hidden = false;
+          message.textContent =
+            nom + " a été retiré de cette liste de démonstration.";
+
+          recherche.focus();
+        });
+      });
+
+    filtrerFournisseurs();
+  </script>
+
+</body>
+</html>
