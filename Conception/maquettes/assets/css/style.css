@@ -2074,7 +2074,7 @@ textarea.sp-form-control {
   --bs-table-color: var(--sp-text);
   --bs-table-border-color: #dce2eb;
 
-  min-width: 570px;
+  min-width: 0;
   font-size: 11px;
 }
 
@@ -2103,7 +2103,7 @@ textarea.sp-form-control {
 }
 
 .sp-category-description {
-  min-width: 170px;
+  min-width: 90px;
   color: var(--sp-text);
   overflow-wrap: anywhere;
 }
