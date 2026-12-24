@@ -171,7 +171,7 @@
       >
         <div class="row g-3 align-items-end">
 
-          <div class="col-lg-6">
+          <div class="col-lg-4">
             <label class="visually-hidden" for="rechercheProduit">
               Rechercher par nom ou référence
             </label>
@@ -225,6 +225,22 @@
             </select>
           </div>
 
+          <div class="col-lg-2 col-sm-6">
+            <label class="sp-products-label" for="filtreEtat">
+              État
+            </label>
+
+            <select
+              class="form-select sp-products-control"
+              id="filtreEtat"
+              aria-controls="tableauProduits"
+            >
+              <option value="">Tous les états</option>
+              <option value="ACTIF">Actif</option>
+              <option value="ARCHIVE">Archivé</option>
+            </select>
+          </div>
+
         </div>
       </section>
 
@@ -250,6 +266,7 @@
                 <th scope="col">Catégorie</th>
                 <th scope="col">Stock disponible</th>
                 <th scope="col">Seuil d’alerte</th>
+                <th scope="col" class="text-center">État</th>
                 <th scope="col" class="text-center">Situation</th>
                 <th scope="col" class="text-center">Actions</th>
               </tr>
@@ -262,6 +279,7 @@
                 class="sp-product-row"
                 data-categorie="cartons"
                 data-situation="FAIBLE"
+                data-etat="ACTIF"
               >
                 <td>
                   <div class="sp-products-identity">
@@ -280,6 +298,10 @@
                 <td>Cartons</td>
                 <td>12 unités</td>
                 <td>20 unités</td>
+
+                <td class="text-center">
+                  <span class="sp-badge sp-badge-active">Actif</span>
+                </td>
 
                 <td class="text-center">
                   <span class="sp-badge sp-badge-low">Stock faible</span>
@@ -323,6 +345,7 @@
                 class="sp-product-row"
                 data-categorie="fermeture"
                 data-situation="FAIBLE"
+                data-etat="ACTIF"
               >
                 <td>
                   <div class="sp-products-identity">
@@ -341,6 +364,10 @@
                 <td>Fermeture</td>
                 <td>4 rouleaux</td>
                 <td>10 rouleaux</td>
+
+                <td class="text-center">
+                  <span class="sp-badge sp-badge-active">Actif</span>
+                </td>
 
                 <td class="text-center">
                   <span class="sp-badge sp-badge-low">Stock faible</span>
@@ -384,6 +411,7 @@
                 class="sp-product-row"
                 data-categorie="enveloppes"
                 data-situation="FAIBLE"
+                data-etat="ACTIF"
               >
                 <td>
                   <div class="sp-products-identity">
@@ -402,6 +430,10 @@
                 <td>Enveloppes</td>
                 <td>15 unités</td>
                 <td>25 unités</td>
+
+                <td class="text-center">
+                  <span class="sp-badge sp-badge-active">Actif</span>
+                </td>
 
                 <td class="text-center">
                   <span class="sp-badge sp-badge-low">Stock faible</span>
@@ -444,7 +476,8 @@
               <tr
                 class="sp-product-row"
                 data-categorie="protection"
-                data-situation="RUPTURE"
+                data-situation=""
+                data-etat="ARCHIVE"
               >
                 <td>
                   <div class="sp-products-identity">
@@ -465,7 +498,11 @@
                 <td>5 rouleaux</td>
 
                 <td class="text-center">
-                  <span class="sp-badge sp-badge-empty">Rupture</span>
+                  <span class="sp-badge sp-badge-archived">Archivé</span>
+                </td>
+
+                <td class="text-center">
+                  <span class="sp-situation-na" aria-label="Situation non applicable, produit archivé">—</span>
                 </td>
 
                 <td>
@@ -506,6 +543,7 @@
                 class="sp-product-row"
                 data-categorie="etiquetage"
                 data-situation="RUPTURE"
+                data-etat="ACTIF"
               >
                 <td>
                   <div class="sp-products-identity">
@@ -524,6 +562,10 @@
                 <td>Étiquetage</td>
                 <td>0 rouleau</td>
                 <td>3 rouleaux</td>
+
+                <td class="text-center">
+                  <span class="sp-badge sp-badge-active">Actif</span>
+                </td>
 
                 <td class="text-center">
                   <span class="sp-badge sp-badge-empty">Rupture</span>
@@ -567,6 +609,7 @@
                 class="sp-product-row"
                 data-categorie="cartons"
                 data-situation="SUFFISANT"
+                data-etat="ACTIF"
               >
                 <td>
                   <div class="sp-products-identity">
@@ -585,6 +628,10 @@
                 <td>Cartons</td>
                 <td>80 unités</td>
                 <td>20 unités</td>
+
+                <td class="text-center">
+                  <span class="sp-badge sp-badge-active">Actif</span>
+                </td>
 
                 <td class="text-center">
                   <span class="sp-badge sp-badge-sufficient">
@@ -627,7 +674,7 @@
 
               <!-- AUCUN RÉSULTAT -->
               <tr id="aucunProduit" hidden>
-                <td colspan="6" class="sp-products-empty">
+                <td colspan="7" class="sp-products-empty">
                   <i class="bi bi-search" aria-hidden="true"></i>
                   <p>Aucun produit ne correspond à votre recherche.</p>
                 </td>
@@ -658,6 +705,7 @@
     const recherche = document.getElementById("rechercheProduit");
     const filtreCategorie = document.getElementById("filtreCategorie");
     const filtreSituation = document.getElementById("filtreSituation");
+    const filtreEtat = document.getElementById("filtreEtat");
 
     const lignes = document.querySelectorAll(".sp-product-row");
     const compteur = document.getElementById("compteurProduits");
@@ -693,10 +741,15 @@
           filtreSituation.value === "" ||
           ligne.dataset.situation === filtreSituation.value;
 
+        const correspondEtat =
+          filtreEtat.value === "" ||
+          ligne.dataset.etat === filtreEtat.value;
+
         const afficher =
           correspondRecherche &&
           correspondCategorie &&
-          correspondSituation;
+          correspondSituation &&
+          correspondEtat;
 
         ligne.hidden = !afficher;
 
@@ -715,6 +768,7 @@
     recherche.addEventListener("input", filtrerProduits);
     filtreCategorie.addEventListener("change", filtrerProduits);
     filtreSituation.addEventListener("change", filtrerProduits);
+    filtreEtat.addEventListener("change", filtrerProduits);
 
     filtrerProduits();
 

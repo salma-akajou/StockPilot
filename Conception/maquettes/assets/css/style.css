@@ -1330,6 +1330,26 @@ select.sp-products-control {
   color: #286136;
 }
 
+/* État du produit */
+
+.sp-badge-active {
+  min-width: 70px;
+  background: #e0ecfc;
+  color: var(--sp-navy);
+}
+
+.sp-badge-archived {
+  min-width: 70px;
+  background: #e7e9ee;
+  color: #5b6472;
+}
+
+.sp-situation-na {
+  color: var(--sp-muted);
+  font-size: 15px;
+  font-weight: 700;
+}
+
 /* Actions */
 
 .sp-products-actions {
