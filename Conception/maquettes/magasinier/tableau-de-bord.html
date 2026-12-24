@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Tableau de bord magasinier — StockPilot</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="sp-admin sp-warehouse">
+
+  <!-- SIDEBAR -->
+  <aside
+    class="sp-sidebar offcanvas-lg offcanvas-start"
+    tabindex="-1"
+    id="sidebarMagasinier"
+    aria-labelledby="titreSidebar"
+  >
+    <div class="sp-sidebar-heading">
+
+      <a class="sp-sidebar-brand" href="tableau-de-bord.html">
+        <span class="sp-sidebar-symbol" aria-hidden="true">
+          <i class="bi bi-box-seam"></i>
+          <i class="bi bi-arrow-up-right"></i>
+        </span>
+
+        <span>
+          <strong id="titreSidebar">Stock<span>Pilot</span></strong>
+          <small>Espace magasinier</small>
+        </span>
+      </a>
+
+      <button
+        class="btn-close btn-close-white d-lg-none"
+        type="button"
+        data-bs-dismiss="offcanvas"
+        data-bs-target="#sidebarMagasinier"
+        aria-label="Fermer le menu"
+      ></button>
+
+    </div>
+
+    <nav class="sp-sidebar-nav" aria-label="Navigation magasinier">
+
+      <a
+        class="sp-sidebar-link active"
+        href="tableau-de-bord.html"
+        aria-current="page"
+      >
+        <i class="bi bi-house-door" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="produits.html">
+        <i class="bi bi-box-seam" aria-hidden="true"></i>
+        <span>Produits</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="entree-stock.html">
+        <i class="bi bi-box-arrow-in-down" aria-hidden="true"></i>
+        <span>Entrée de stock</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="sortie-stock.html">
+        <i class="bi bi-box-arrow-up" aria-hidden="true"></i>
+        <span>Sortie de stock</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="historique.html">
+        <i class="bi bi-clock-history" aria-hidden="true"></i>
+        <span>Historique</span>
+      </a>
+
+    </nav>
+
+    <div class="sp-sidebar-bottom">
+      <a class="sp-sidebar-link" href="../public/connexion.html">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ESPACE PRINCIPAL -->
+  <div class="sp-admin-main">
+
+    <header class="sp-topbar">
+
+      <div class="sp-topbar-left">
+        <button
+          type="button"
+          class="sp-menu-button d-lg-none"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#sidebarMagasinier"
+          aria-controls="sidebarMagasinier"
+          aria-label="Ouvrir le menu"
+        >
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <span>Espace magasinier</span>
+      </div>
+
+      <div class="sp-user">
+        <span class="sp-user-avatar" aria-hidden="true">KB</span>
+
+        <div>
+          <strong>Karim Benali</strong>
+          <small>Magasinier</small>
+        </div>
+      </div>
+
+    </header>
+
+    <main class="sp-admin-content">
+
+      <!-- TITRE ET ACTIONS -->
+      <div class="sp-page-heading sp-warehouse-heading">
+
+        <div>
+          <h1>Tableau de bord</h1>
+          <p>
+            Consultez les stocks et enregistrez les mouvements de votre réserve.
+          </p>
+        </div>
+
+        <div class="sp-warehouse-buttons">
+          <a href="entree-stock.html" class="sp-button sp-button-primary">
+            <i class="bi bi-box-arrow-in-down" aria-hidden="true"></i>
+            Enregistrer une entrée
+          </a>
+
+          <a
+            href="sortie-stock.html"
+            class="sp-button sp-button-outline sp-warehouse-button-outline"
+          >
+            <i class="bi bi-box-arrow-up" aria-hidden="true"></i>
+            Enregistrer une sortie
+          </a>
+        </div>
+
+      </div>
+
+      <!-- STATISTIQUES -->
+      <section class="row g-3 mb-4" aria-label="Résumé des stocks">
+
+        <div class="col-md-4">
+          <div class="sp-warehouse-stat">
+            <span
+              class="sp-warehouse-stat-icon sp-warehouse-icon-blue"
+              aria-hidden="true"
+            >
+              <i class="bi bi-box-seam"></i>
+            </span>
+
+            <div>
+              <strong>24</strong>
+              <span>Produits actifs</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="sp-warehouse-stat">
+            <span
+              class="sp-warehouse-stat-icon sp-warehouse-icon-amber"
+              aria-hidden="true"
+            >
+              <i class="bi bi-exclamation-triangle"></i>
+            </span>
+
+            <div>
+              <strong>3</strong>
+              <span>Stocks faibles</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="sp-warehouse-stat">
+            <span
+              class="sp-warehouse-stat-icon sp-warehouse-icon-red"
+              aria-hidden="true"
+            >
+              <i class="bi bi-box"></i>
+            </span>
+
+            <div>
+              <strong>2</strong>
+              <span>Ruptures de stock</span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- FOURNITURES À SURVEILLER -->
+      <section class="sp-warehouse-panel" aria-labelledby="alertsTitle">
+
+        <div class="sp-warehouse-panel-heading">
+          <h2 id="alertsTitle">
+            <span class="sp-warehouse-dot" aria-hidden="true"></span>
+            Fournitures à surveiller
+          </h2>
+
+          <a href="produits.html" class="sp-warehouse-link">
+            Voir les produits
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table align-middle sp-warehouse-table mb-0">
+            <caption class="visually-hidden">
+              Fournitures dont le stock est faible ou en rupture.
+            </caption>
+
+            <thead>
+              <tr>
+                <th scope="col">Produit</th>
+                <th scope="col">Stock disponible</th>
+                <th scope="col">Seuil d’alerte</th>
+                <th scope="col">Situation</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td>
+                  <div class="sp-warehouse-product">
+                    <img
+                      src="../assets/images/carton-petit.png"
+                      alt=""
+                      width="78"
+                      height="52"
+                    >
+
+                    <div>
+                      <strong>Carton petit format</strong>
+                      <span>CAR-001</span>
+                    </div>
+                  </div>
+                </td>
+
+                <td>12 unités</td>
+                <td>20 unités</td>
+
+                <td>
+                  <span class="sp-warehouse-badge sp-warehouse-badge-low">
+                    Stock faible
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="sp-warehouse-product">
+                    <img
+                      src="../assets/images/ruban-kraft.png"
+                      alt=""
+                      width="78"
+                      height="52"
+                    >
+
+                    <div>
+                      <strong>Ruban adhésif kraft</strong>
+                      <span>ADH-001</span>
+                    </div>
+                  </div>
+                </td>
+
+                <td>4 rouleaux</td>
+                <td>10 rouleaux</td>
+
+                <td>
+                  <span class="sp-warehouse-badge sp-warehouse-badge-low">
+                    Stock faible
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="sp-warehouse-product">
+                    <img
+                      src="../assets/images/enveloppe-matelassee.png"
+                      alt=""
+                      width="78"
+                      height="52"
+                    >
+
+                    <div>
+                      <strong>Enveloppe matelassée</strong>
+                      <span>ENV-001</span>
+                    </div>
+                  </div>
+                </td>
+
+                <td>15 unités</td>
+                <td>25 unités</td>
+
+                <td>
+                  <span class="sp-warehouse-badge sp-warehouse-badge-low">
+                    Stock faible
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="sp-warehouse-product">
+                    <img
+                      src="../assets/images/papier-bulle.png"
+                      alt=""
+                      width="78"
+                      height="52"
+                    >
+
+                    <div>
+                      <strong>Papier bulle</strong>
+                      <span>PRO-001</span>
+                    </div>
+                  </div>
+                </td>
+
+                <td>0 rouleau</td>
+                <td>5 rouleaux</td>
+
+                <td>
+                  <span class="sp-warehouse-badge sp-warehouse-badge-empty">
+                    Rupture
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="sp-warehouse-product">
+                    <img
+                      src="../assets/images/etiquettes-fragile.png"
+                      alt=""
+                      width="78"
+                      height="52"
+                    >
+
+                    <div>
+                      <strong>Étiquettes Fragile</strong>
+                      <span>ETI-001</span>
+                    </div>
+                  </div>
+                </td>
+
+                <td>0 rouleau</td>
+                <td>3 rouleaux</td>
+
+                <td>
+                  <span class="sp-warehouse-badge sp-warehouse-badge-empty">
+                    Rupture
+                  </span>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <!-- DERNIERS MOUVEMENTS -->
+      <section
+        class="sp-warehouse-panel mt-4"
+        aria-labelledby="movementsTitle"
+      >
+        <div class="sp-warehouse-panel-heading">
+          <h2 id="movementsTitle">
+            <span class="sp-warehouse-dot" aria-hidden="true"></span>
+            Derniers mouvements
+          </h2>
+
+          <a href="historique.html" class="sp-warehouse-link">
+            Voir l’historique
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table align-middle sp-warehouse-table mb-0">
+            <caption class="visually-hidden">
+              Dernières entrées et sorties enregistrées dans la réserve.
+            </caption>
+
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Produit</th>
+                <th scope="col">Type</th>
+                <th scope="col">Quantité</th>
+                <th scope="col">Magasinier</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td>
+                  <time datetime="2026-12-24T09:30">
+                    24/12/2026 09:30
+                  </time>
+                </td>
+                <td>Carton moyen format</td>
+                <td>
+                  <span class="sp-warehouse-badge sp-warehouse-badge-entry">
+                    Entrée
+                  </span>
+                </td>
+                <td class="sp-warehouse-quantity-entry">+50</td>
+                <td>Karim Benali</td>
+              </tr>
+
+              <tr>
+                <td>
+                  <time datetime="2026-12-24T09:15">
+                    24/12/2026 09:15
+                  </time>
+                </td>
+                <td>Carton petit format</td>
+                <td>
+                  <span class="sp-warehouse-badge sp-warehouse-badge-low">
+                    Sortie
+                  </span>
+                </td>
+                <td class="sp-warehouse-quantity-exit">−8</td>
+                <td>Karim Benali</td>
+              </tr>
+
+              <tr>
+                <td>
+                  <time datetime="2026-12-23T15:20">
+                    23/12/2026 15:20
+                  </time>
+                </td>
+                <td>Ruban adhésif kraft</td>
+                <td>
+                  <span class="sp-warehouse-badge sp-warehouse-badge-low">
+                    Sortie
+                  </span>
+                </td>
+                <td class="sp-warehouse-quantity-exit">−6</td>
+                <td>Salma Idrissi</td>
+              </tr>
+
+              <tr>
+                <td>
+                  <time datetime="2026-12-23T11:00">
+                    23/12/2026 11:00
+                  </time>
+                </td>
+                <td>Enveloppe matelassée</td>
+                <td>
+                  <span class="sp-warehouse-badge sp-warehouse-badge-entry">
+                    Entrée
+                  </span>
+                </td>
+                <td class="sp-warehouse-quantity-entry">+40</td>
+                <td>Salma Idrissi</td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <footer class="sp-admin-footer">
+        StockPilot · Espace magasinier
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

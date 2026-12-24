@@ -3463,3 +3463,332 @@ select.sp-staff-control {
     flex: 1;
   }
 }
+
+/* =========================================
+   STOCKPILOT — TABLEAU DE BORD MAGASINIER
+   ========================================= */
+
+/* Titre et actions */
+
+.sp-warehouse-heading {
+  align-items: flex-start;
+}
+
+.sp-warehouse-heading > div:first-child {
+  min-width: 0;
+}
+
+.sp-warehouse-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+.sp-warehouse-buttons .sp-button {
+  white-space: nowrap;
+}
+
+.sp-warehouse-button-outline > i {
+  color: var(--sp-amber);
+  font-size: 19px;
+}
+
+/* Statistiques */
+
+.sp-warehouse-stat {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  height: 100%;
+  min-height: 104px;
+  padding: 18px 22px;
+  border: 1px solid var(--sp-border);
+  border-radius: 11px;
+  background: var(--sp-white);
+  box-shadow: 0 3px 10px rgb(23 43 77 / 2.5%);
+}
+
+.sp-warehouse-stat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  font-size: 36px;
+}
+
+.sp-warehouse-icon-blue {
+  background: #e1edff;
+  color: #2360bb;
+}
+
+.sp-warehouse-icon-amber {
+  background: #fff2df;
+  color: #d38818;
+}
+
+.sp-warehouse-icon-red {
+  background: #fce5e9;
+  color: #bb3b51;
+}
+
+.sp-warehouse-stat strong {
+  display: block;
+  color: var(--sp-navy);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.sp-warehouse-stat > div > span {
+  display: block;
+  margin-top: 4px;
+  color: var(--sp-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Cartes des tableaux */
+
+.sp-warehouse-panel {
+  padding: 18px;
+  border: 1px solid var(--sp-border);
+  border-radius: 12px;
+  background: var(--sp-white);
+  box-shadow: 0 3px 10px rgb(23 43 77 / 2.5%);
+}
+
+.sp-warehouse-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 17px;
+}
+
+.sp-warehouse-panel-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0;
+  color: var(--sp-navy);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.5px;
+}
+
+.sp-warehouse-dot {
+  flex-shrink: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--sp-amber);
+}
+
+.sp-warehouse-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+  color: var(--sp-navy);
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.sp-warehouse-link > i {
+  color: #d98714;
+  font-size: 18px;
+}
+
+.sp-warehouse-link:hover {
+  color: #a9650b;
+}
+
+/* Tableaux */
+
+.sp-warehouse-table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--sp-text);
+  --bs-table-border-color: #dce2eb;
+
+  min-width: 0;
+  font-size: 12px;
+}
+
+.sp-warehouse-table thead th {
+  padding: 10px 13px;
+  border-bottom: 0;
+  background: #edf1f7;
+  color: var(--sp-navy);
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.sp-warehouse-table thead th:first-child {
+  border-radius: 6px 0 0 6px;
+}
+
+.sp-warehouse-table thead th:last-child {
+  border-radius: 0 6px 6px 0;
+}
+
+.sp-warehouse-table tbody td {
+  padding: 10px 13px;
+  vertical-align: middle;
+  line-height: 1.6;
+}
+
+.sp-warehouse-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.sp-warehouse-table time {
+  white-space: nowrap;
+}
+
+/* Produits et photos */
+
+.sp-warehouse-product {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 220px;
+}
+
+.sp-warehouse-product img {
+  display: block;
+  flex-shrink: 0;
+  width: 78px;
+  height: 52px;
+  border-radius: 7px;
+  background: #f1e9de;
+  object-fit: cover;
+}
+
+.sp-warehouse-product strong {
+  display: block;
+  color: var(--sp-navy);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.sp-warehouse-product div > span {
+  display: block;
+  margin-top: 2px;
+  color: var(--sp-muted);
+  font-size: 11px;
+}
+
+/* Badges */
+
+.sp-warehouse-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 11px;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.sp-warehouse-badge-low {
+  background: #ffedc7;
+  color: #8c5100;
+}
+
+.sp-warehouse-badge-empty {
+  background: #fbdde1;
+  color: #a22b35;
+}
+
+.sp-warehouse-badge-entry {
+  background: #dcf1df;
+  color: #286136;
+}
+
+.sp-warehouse-quantity-entry {
+  color: #286136 !important;
+  font-weight: 800;
+}
+
+.sp-warehouse-quantity-exit {
+  color: #a9650b !important;
+  font-weight: 800;
+}
+
+/* Adaptation */
+
+@media (max-width: 1399.98px) {
+  .sp-warehouse-heading {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .sp-warehouse-buttons {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .sp-warehouse-stat {
+    gap: 15px;
+    padding: 17px;
+  }
+
+  .sp-warehouse-stat-icon {
+    width: 52px;
+    height: 52px;
+    font-size: 29px;
+  }
+
+  .sp-warehouse-stat strong {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .sp-warehouse-buttons {
+    width: 100%;
+  }
+
+  .sp-warehouse-buttons .sp-button {
+    flex: 1;
+    font-size: 11px;
+  }
+
+  .sp-warehouse-stat {
+    min-height: 90px;
+  }
+
+  .sp-warehouse-panel {
+    padding: 15px;
+  }
+
+  .sp-warehouse-panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .sp-warehouse-panel-heading h2 {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 420px) {
+  .sp-warehouse-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
