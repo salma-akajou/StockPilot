@@ -3792,3 +3792,230 @@ select.sp-staff-control {
     align-items: stretch;
   }
 }
+
+/* =========================================
+   STOCKPILOT — PRODUITS DU MAGASINIER
+   ========================================= */
+
+/* Recherche et filtres */
+
+.sp-wp-filters {
+  margin-bottom: 20px;
+  padding: 20px;
+  border: 1px solid var(--sp-border);
+  border-radius: 11px;
+  background: var(--sp-white);
+}
+
+.sp-wp-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--sp-navy);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.sp-wp-control {
+  min-height: 45px;
+  padding: 11px 13px;
+  border: 1px solid #c3ccdc;
+  border-radius: 7px;
+  background-color: var(--sp-white);
+  color: var(--sp-text);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+select.sp-wp-control {
+  padding-right: 36px;
+}
+
+.sp-wp-control::placeholder {
+  color: #8791a1;
+  opacity: 1;
+}
+
+.sp-wp-control:focus {
+  border-color: var(--sp-navy);
+  color: var(--sp-text);
+  box-shadow: 0 0 0 3px rgb(23 43 77 / 8%);
+}
+
+.sp-wp-search {
+  position: relative;
+}
+
+.sp-wp-search > i {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  color: var(--sp-navy);
+  font-size: 18px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.sp-wp-search .sp-wp-control {
+  padding-left: 42px;
+}
+
+/* Compteur */
+
+.sp-wp-count {
+  margin: 0 0 18px;
+  color: var(--sp-navy);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* Carte du tableau */
+
+.sp-wp-table-card {
+  overflow: hidden;
+  border: 1px solid var(--sp-border);
+  border-radius: 11px;
+  background: var(--sp-white);
+  box-shadow: 0 3px 10px rgb(23 43 77 / 2.5%);
+}
+
+.sp-wp-table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--sp-text);
+  --bs-table-border-color: #dce2eb;
+
+  min-width: 0;
+  font-size: 12px;
+}
+
+.sp-wp-table thead th {
+  padding: 15px;
+  border-bottom: 1px solid #dce2eb;
+  background: #edf1f7;
+  color: var(--sp-navy);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.sp-wp-table tbody td {
+  padding: 12px 15px;
+  vertical-align: middle;
+  line-height: 1.6;
+}
+
+.sp-wp-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.sp-wp-table th:first-child {
+  width: 34%;
+}
+
+.sp-wp-table th:nth-child(2) {
+  width: 16%;
+}
+
+.sp-wp-table th:nth-child(3) {
+  width: 19%;
+}
+
+.sp-wp-table th:nth-child(4) {
+  width: 17%;
+}
+
+.sp-wp-table th:last-child {
+  width: 14%;
+}
+
+.sp-wp-table td:not(:first-child) {
+  white-space: nowrap;
+}
+
+/* Produit et photo */
+
+.sp-wp-product {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 220px;
+}
+
+.sp-wp-product img {
+  display: block;
+  flex-shrink: 0;
+  width: 82px;
+  height: 62px;
+  border-radius: 7px;
+  background: #f1e9de;
+  object-fit: cover;
+}
+
+.sp-wp-product strong {
+  display: block;
+  color: var(--sp-navy);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.sp-wp-product div > span {
+  display: block;
+  margin-top: 3px;
+  color: var(--sp-muted);
+  font-size: 11px;
+}
+
+/* Situation du stock */
+
+.sp-wp-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 99px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.sp-wp-low {
+  background: #ffedc7;
+  color: #8c5100;
+}
+
+.sp-wp-empty {
+  background: #fbdde1;
+  color: #a22b35;
+}
+
+.sp-wp-sufficient {
+  background: #dcf1df;
+  color: #286136;
+}
+
+/* Adaptation */
+
+@media (max-width: 767.98px) {
+  .sp-wp-filters {
+    padding: 17px;
+  }
+
+  .sp-wp-table thead th,
+  .sp-wp-table tbody td {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .sp-wp-product {
+    gap: 11px;
+  }
+
+  .sp-wp-product img {
+    width: 72px;
+    height: 56px;
+  }
+}

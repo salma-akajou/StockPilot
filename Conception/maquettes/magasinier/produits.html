@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Produits — StockPilot</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="sp-admin sp-warehouse">
+
+  <!-- SIDEBAR -->
+  <aside
+    class="sp-sidebar offcanvas-lg offcanvas-start"
+    tabindex="-1"
+    id="sidebarMagasinier"
+    aria-labelledby="titreSidebar"
+  >
+    <div class="sp-sidebar-heading">
+
+      <a class="sp-sidebar-brand" href="tableau-de-bord.html">
+        <span class="sp-sidebar-symbol" aria-hidden="true">
+          <i class="bi bi-box-seam"></i>
+          <i class="bi bi-arrow-up-right"></i>
+        </span>
+
+        <span>
+          <strong id="titreSidebar">Stock<span>Pilot</span></strong>
+          <small>Espace magasinier</small>
+        </span>
+      </a>
+
+      <button
+        class="btn-close btn-close-white d-lg-none"
+        type="button"
+        data-bs-dismiss="offcanvas"
+        data-bs-target="#sidebarMagasinier"
+        aria-label="Fermer le menu"
+      ></button>
+
+    </div>
+
+    <nav class="sp-sidebar-nav" aria-label="Navigation magasinier">
+
+      <a class="sp-sidebar-link" href="tableau-de-bord.html">
+        <i class="bi bi-house-door" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a
+        class="sp-sidebar-link active"
+        href="produits.html"
+        aria-current="page"
+      >
+        <i class="bi bi-box-seam" aria-hidden="true"></i>
+        <span>Produits</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="entree-stock.html">
+        <i class="bi bi-box-arrow-in-down" aria-hidden="true"></i>
+        <span>Entrée de stock</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="sortie-stock.html">
+        <i class="bi bi-box-arrow-up" aria-hidden="true"></i>
+        <span>Sortie de stock</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="historique.html">
+        <i class="bi bi-clock-history" aria-hidden="true"></i>
+        <span>Historique</span>
+      </a>
+
+    </nav>
+
+    <div class="sp-sidebar-bottom">
+      <a class="sp-sidebar-link" href="../public/connexion.html">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ESPACE PRINCIPAL -->
+  <div class="sp-admin-main">
+
+    <header class="sp-topbar">
+
+      <div class="sp-topbar-left">
+        <button
+          type="button"
+          class="sp-menu-button d-lg-none"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#sidebarMagasinier"
+          aria-controls="sidebarMagasinier"
+          aria-label="Ouvrir le menu"
+        >
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <span>Espace magasinier</span>
+      </div>
+
+      <div class="sp-user">
+        <span class="sp-user-avatar" aria-hidden="true">KB</span>
+
+        <div>
+          <strong>Karim Benali</strong>
+          <small>Magasinier</small>
+        </div>
+      </div>
+
+    </header>
+
+    <main class="sp-admin-content">
+
+      <div class="sp-page-heading">
+        <div>
+          <h1>Produits</h1>
+          <p>
+            Consultez les fournitures et les quantités disponibles
+            dans votre réserve.
+          </p>
+        </div>
+      </div>
+
+      <!-- RECHERCHE ET FILTRES -->
+      <section class="sp-wp-filters" aria-label="Recherche et filtres">
+
+        <div class="row g-3 align-items-end">
+
+          <div class="col-lg-5">
+            <label for="recherche" class="visually-hidden">
+              Rechercher par nom ou référence
+            </label>
+
+            <div class="sp-wp-search">
+              <i class="bi bi-search" aria-hidden="true"></i>
+
+              <input
+                type="search"
+                id="recherche"
+                name="recherche"
+                class="form-control sp-wp-control"
+                placeholder="Rechercher par nom ou référence..."
+              >
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <label for="categorie" class="sp-wp-label">
+              Catégorie
+            </label>
+
+            <select
+              id="categorie"
+              name="categorie"
+              class="form-select sp-wp-control"
+            >
+              <option value="">Toutes les catégories</option>
+              <option value="cartons">Cartons</option>
+              <option value="enveloppes">Enveloppes</option>
+              <option value="protection">Protection</option>
+              <option value="fermeture">Fermeture</option>
+              <option value="etiquetage">Étiquetage</option>
+              <option value="autres">Autres fournitures</option>
+            </select>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <label for="situation" class="sp-wp-label">
+              Situation
+            </label>
+
+            <select
+              id="situation"
+              name="situation"
+              class="form-select sp-wp-control"
+            >
+              <option value="">Toutes les situations</option>
+              <option value="suffisant">Suffisant</option>
+              <option value="faible">Stock faible</option>
+              <option value="rupture">Rupture</option>
+            </select>
+          </div>
+
+        </div>
+      </section>
+
+      <p class="sp-wp-count">6 produits</p>
+
+      <!-- LISTE DES PRODUITS -->
+      <section class="sp-wp-table-card" aria-label="Liste des produits">
+
+        <div class="table-responsive">
+          <table class="table align-middle sp-wp-table mb-0">
+
+            <caption class="visually-hidden">
+              Produits, quantités disponibles et seuils d’alerte.
+            </caption>
+
+            <thead>
+              <tr>
+                <th scope="col">Produit</th>
+                <th scope="col">Catégorie</th>
+                <th scope="col">Stock disponible</th>
+                <th scope="col">Seuil d’alerte</th>
+                <th scope="col">Situation</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td>
+                  <div class="sp-wp-product">
+                    <img
+                      src="../assets/images/carton-petit.png"
+                      alt=""
+                      width="82"
+                      height="62"
+                    >
+
+                    <div>
+                      <strong>Carton petit format</strong>
+                      <span>CAR-001</span>
+                    </div>
+                  </div>
+                </td>
+
+                <td>Cartons</td>
+                <td>12 unités</td>
+                <td>20 unités</td>
+
+                <td>
+                  <span class="sp-wp-badge sp-wp-low">
+                    Stock faible
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="sp-wp-product">
+                    <img
+                      src="../assets/images/ruban-kraft.png"
+                      alt=""
+                      width="82"
+                      height="62"
+                    >
+
+                    <div>
+                      <strong>Ruban adhésif kraft</strong>
+                      <span>ADH-001</span>
+                    </div>
+                  </div>
+                </td>
+
+                <td>Fermeture</td>
+                <td>4 rouleaux</td>
+                <td>10 rouleaux</td>
+
+                <td>
+                  <span class="sp-wp-badge sp-wp-low">
+                    Stock faible
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="sp-wp-product">
+                    <img
+                      src="../assets/images/enveloppe-matelassee.png"
+                      alt=""
+                      width="82"
+                      height="62"
+                    >
+
+                    <div>
+                      <strong>Enveloppe matelassée</strong>
+                      <span>ENV-001</span>
+                    </div>
+                  </div>
+                </td>
+
+                <td>Enveloppes</td>
+                <td>15 unités</td>
+                <td>25 unités</td>
+
+                <td>
+                  <span class="sp-wp-badge sp-wp-low">
+                    Stock faible
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="sp-wp-product">
+                    <img
+                      src="../assets/images/papier-bulle.png"
+                      alt=""
+                      width="82"
+                      height="62"
+                    >
+
+                    <div>
+                      <strong>Papier bulle</strong>
+                      <span>PRO-001</span>
+                    </div>
+                  </div>
+                </td>
+
+                <td>Protection</td>
+                <td>0 rouleau</td>
+                <td>5 rouleaux</td>
+
+                <td>
+                  <span class="sp-wp-badge sp-wp-empty">
+                    Rupture
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="sp-wp-product">
+                    <img
+                      src="../assets/images/etiquettes-fragile.png"
+                      alt=""
+                      width="82"
+                      height="62"
+                    >
+
+                    <div>
+                      <strong>Étiquettes Fragile</strong>
+                      <span>ETI-001</span>
+                    </div>
+                  </div>
+                </td>
+
+                <td>Étiquetage</td>
+                <td>0 rouleau</td>
+                <td>3 rouleaux</td>
+
+                <td>
+                  <span class="sp-wp-badge sp-wp-empty">
+                    Rupture
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="sp-wp-product">
+                    <img
+                      src="../assets/images/carton-moyen.png"
+                      alt=""
+                      width="82"
+                      height="62"
+                    >
+
+                    <div>
+                      <strong>Carton moyen format</strong>
+                      <span>CAR-002</span>
+                    </div>
+                  </div>
+                </td>
+
+                <td>Cartons</td>
+                <td>80 unités</td>
+                <td>20 unités</td>
+
+                <td>
+                  <span class="sp-wp-badge sp-wp-sufficient">
+                    Suffisant
+                  </span>
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+        </div>
+
+      </section>
+
+      <footer class="sp-admin-footer">
+        StockPilot · Espace magasinier
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
