@@ -2021,3 +2021,209 @@ textarea.sp-form-control {
     font-size: 35px;
   }
 }
+
+/* =========================================
+   STOCKPILOT — GESTION DES CATÉGORIES
+   ========================================= */
+
+.sp-categories-panel {
+  padding: 20px;
+  border: 1px solid #cdd5e1;
+  border-radius: 11px;
+  background: #fff;
+}
+
+/* Recherche */
+
+.sp-categories-search {
+  position: relative;
+  margin-bottom: 19px;
+}
+
+.sp-categories-search > i {
+  position: absolute;
+  top: 50%;
+  left: 13px;
+  color: var(--sp-muted);
+  font-size: 18px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.sp-categories-search .sp-form-control {
+  padding-left: 40px;
+}
+
+.sp-categories-count {
+  margin: 0 0 19px;
+  color: var(--sp-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Tableau */
+
+.sp-categories-table-wrap {
+  overflow: hidden;
+  border: 1px solid #dce2eb;
+  border-radius: 8px;
+}
+
+.sp-categories-table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--sp-text);
+  --bs-table-border-color: #dce2eb;
+
+  min-width: 570px;
+  font-size: 11px;
+}
+
+.sp-categories-table thead th {
+  padding: 13px 12px;
+  background: #edf1f7;
+  color: var(--sp-navy);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.sp-categories-table tbody td {
+  padding: 15px 12px;
+  line-height: 1.7;
+}
+
+.sp-categories-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.sp-category-name {
+  color: var(--sp-navy);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.sp-category-description {
+  min-width: 170px;
+  color: var(--sp-text);
+  overflow-wrap: anywhere;
+}
+
+.sp-category-products {
+  color: var(--sp-navy);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Actions */
+
+.sp-category-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.sp-category-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 31px;
+  height: 31px;
+  padding: 0;
+  border: 1px solid var(--sp-navy);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--sp-navy);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.sp-category-action:hover:not(:disabled) {
+  background: #edf1f7;
+}
+
+.sp-category-delete {
+  border-color: #b54141;
+  color: #b54141;
+}
+
+.sp-category-delete:hover:not(:disabled) {
+  background: #fff0f0;
+}
+
+.sp-category-action:disabled {
+  border-color: #cbd0d9;
+  background: #f8f9fb;
+  color: #b2b7c1;
+  cursor: not-allowed;
+}
+
+/* Formulaire */
+
+.sp-category-optional {
+  color: var(--sp-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.sp-category-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 21px 0 0;
+  color: var(--sp-muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.sp-category-note > i {
+  flex-shrink: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.sp-category-cancel {
+  display: block;
+  width: fit-content;
+  margin: 14px auto 0;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--sp-muted);
+  font-family: inherit;
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sp-category-cancel:hover {
+  color: var(--sp-navy);
+}
+
+.sp-category-cancel[hidden] {
+  display: none;
+}
+
+/* Aucun résultat */
+
+.sp-categories-table td.sp-categories-empty {
+  padding: 30px 16px;
+  color: var(--sp-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Téléphone */
+
+@media (max-width: 767.98px) {
+  .sp-categories-panel {
+    padding: 16px;
+  }
+
+  .sp-categories-table thead th,
+  .sp-categories-table tbody td {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+}

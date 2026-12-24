@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Gestion des catégories — StockPilot</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="sp-admin">
+
+  <!-- SIDEBAR -->
+  <aside
+    class="sp-sidebar offcanvas-lg offcanvas-start"
+    tabindex="-1"
+    id="sidebarAdmin"
+    aria-labelledby="titreSidebar"
+  >
+    <div class="sp-sidebar-heading">
+
+      <a class="sp-sidebar-brand" href="tableau-de-bord.html">
+        <span class="sp-sidebar-symbol" aria-hidden="true">
+          <i class="bi bi-box-seam"></i>
+          <i class="bi bi-arrow-up-right"></i>
+        </span>
+
+        <span>
+          <strong id="titreSidebar">Stock<span>Pilot</span></strong>
+          <small>Administration</small>
+        </span>
+      </a>
+
+      <button
+        class="btn-close btn-close-white d-lg-none"
+        type="button"
+        data-bs-dismiss="offcanvas"
+        data-bs-target="#sidebarAdmin"
+        aria-label="Fermer le menu"
+      ></button>
+
+    </div>
+
+    <nav class="sp-sidebar-nav" aria-label="Navigation administration">
+
+      <a class="sp-sidebar-link" href="tableau-de-bord.html">
+        <i class="bi bi-speedometer2" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="produits.html">
+        <i class="bi bi-box-seam" aria-hidden="true"></i>
+        <span>Produits</span>
+      </a>
+
+      <a
+        class="sp-sidebar-link active"
+        href="categories.html"
+        aria-current="page"
+      >
+        <i class="bi bi-layers" aria-hidden="true"></i>
+        <span>Catégories</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="fournisseurs.html">
+        <i class="bi bi-truck" aria-hidden="true"></i>
+        <span>Fournisseurs</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="historique.html">
+        <i class="bi bi-clock-history" aria-hidden="true"></i>
+        <span>Historique</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="magasiniers.html">
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Magasiniers</span>
+      </a>
+
+    </nav>
+
+    <div class="sp-sidebar-bottom">
+      <a class="sp-sidebar-link" href="profil.html">
+        <i class="bi bi-person" aria-hidden="true"></i>
+        <span>Mon profil</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="../public/connexion.html">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <div class="sp-admin-main">
+
+    <!-- BARRE SUPÉRIEURE -->
+    <header class="sp-topbar">
+
+      <div class="sp-topbar-left">
+        <button
+          class="sp-menu-button d-lg-none"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#sidebarAdmin"
+          aria-controls="sidebarAdmin"
+          aria-label="Ouvrir le menu"
+        >
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <span>Administration</span>
+      </div>
+
+      <div class="sp-user">
+        <span class="sp-user-avatar" aria-hidden="true">MA</span>
+
+        <div>
+          <strong>Mehdi Amrani</strong>
+          <small>Administrateur</small>
+        </div>
+      </div>
+
+    </header>
+
+    <main class="sp-admin-content">
+
+      <div class="sp-page-heading">
+        <div>
+          <h1>Gestion des catégories</h1>
+
+          <p>
+            Organisez vos fournitures pour les retrouver facilement.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4 align-items-start">
+
+        <!-- LISTE -->
+        <section class="col-xl-7" aria-label="Liste des catégories">
+          <div class="sp-categories-panel">
+
+            <div class="sp-categories-search">
+              <label class="visually-hidden" for="rechercheCategorie">
+                Rechercher une catégorie
+              </label>
+
+              <i class="bi bi-search" aria-hidden="true"></i>
+
+              <input
+                class="form-control sp-form-control"
+                type="search"
+                id="rechercheCategorie"
+                placeholder="Rechercher une catégorie..."
+                aria-controls="tableauCategories"
+              >
+            </div>
+
+            <p
+              class="sp-categories-count"
+              id="compteurCategories"
+              role="status"
+              aria-atomic="true"
+            ></p>
+
+            <div class="sp-categories-table-wrap">
+              <div class="table-responsive">
+                <table
+                  class="table sp-categories-table align-middle mb-0"
+                  id="tableauCategories"
+                >
+                  <thead>
+                    <tr>
+                      <th scope="col">Catégorie</th>
+                      <th scope="col">Description</th>
+                      <th scope="col" class="text-center">Produits</th>
+                      <th scope="col" class="text-center">Actions</th>
+                    </tr>
+                  </thead>
+
+                  <tbody id="listeCategories"></tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- FORMULAIRE -->
+        <section
+          class="col-xl-5"
+          aria-labelledby="titreFormulaire"
+        >
+          <div class="sp-categories-panel">
+
+            <h2 class="sp-form-section-title" id="titreFormulaire">
+              Ajouter une catégorie
+            </h2>
+
+            <form id="formulaireCategorie">
+
+              <div class="mb-4">
+                <label class="sp-form-label" for="nomCategorie">
+                  Nom de la catégorie <span>*</span>
+                </label>
+
+                <input
+                  class="form-control sp-form-control"
+                  type="text"
+                  id="nomCategorie"
+                  name="nom"
+                  placeholder="Exemple : Documents d’expédition"
+                  required
+                >
+              </div>
+
+              <div class="mb-4">
+                <label class="sp-form-label" for="descriptionCategorie">
+                  Description
+                  <small class="sp-category-optional">(facultatif)</small>
+                </label>
+
+                <textarea
+                  class="form-control sp-form-control"
+                  id="descriptionCategorie"
+                  name="description"
+                  rows="5"
+                  placeholder="Décrivez les fournitures de cette catégorie..."
+                ></textarea>
+              </div>
+
+              <button
+                class="sp-button sp-button-primary w-100"
+                id="boutonEnregistrer"
+                type="submit"
+              >
+                <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                <span>Ajouter la catégorie</span>
+              </button>
+
+              <button
+                class="sp-category-cancel"
+                id="boutonAnnuler"
+                type="button"
+                hidden
+              >
+                Annuler la modification
+              </button>
+
+            </form>
+
+            <p class="sp-category-note">
+              <i class="bi bi-info-circle" aria-hidden="true"></i>
+
+              <span>
+                Une catégorie utilisée par un produit ne peut
+                pas être supprimée.
+              </span>
+            </p>
+
+            <p
+              class="sp-form-message"
+              id="messageCategorie"
+              role="status"
+              hidden
+            ></p>
+
+          </div>
+        </section>
+
+      </div>
+
+      <footer class="sp-admin-footer">
+        StockPilot · Administration
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- MODÈLE D’UNE LIGNE -->
+  <template id="modeleCategorie">
+    <tr>
+      <td class="sp-category-name"></td>
+      <td class="sp-category-description"></td>
+      <td class="sp-category-products text-center"></td>
+
+      <td>
+        <div class="sp-category-actions">
+          <button
+            class="sp-category-action sp-category-edit"
+            type="button"
+            title="Modifier"
+          >
+            <i class="bi bi-pencil" aria-hidden="true"></i>
+          </button>
+
+          <button
+            class="sp-category-action sp-category-delete"
+            type="button"
+            title="Supprimer"
+          >
+            <i class="bi bi-trash3" aria-hidden="true"></i>
+          </button>
+        </div>
+      </td>
+    </tr>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Données de démonstration.
+    let categories = [
+      {
+        id: 1,
+        nom: "Cartons",
+        description: "Cartons de différents formats",
+        produits: 6
+      },
+      {
+        id: 2,
+        nom: "Enveloppes",
+        description: "Enveloppes et pochettes d’expédition",
+        produits: 4
+      },
+      {
+        id: 3,
+        nom: "Protection",
+        description: "Fournitures de calage et de protection",
+        produits: 5
+      },
+      {
+        id: 4,
+        nom: "Fermeture",
+        description: "Rubans et accessoires de fermeture",
+        produits: 4
+      },
+      {
+        id: 5,
+        nom: "Étiquetage",
+        description: "Étiquettes pour les colis",
+        produits: 5
+      },
+      {
+        id: 6,
+        nom: "Autres fournitures",
+        description: "Fournitures complémentaires",
+        produits: 0
+      }
+    ];
+
+    let categorieModifiee = null;
+    let prochainId = 7;
+
+    const liste = document.getElementById("listeCategories");
+    const modele = document.getElementById("modeleCategorie");
+    const recherche = document.getElementById("rechercheCategorie");
+    const compteur = document.getElementById("compteurCategories");
+
+    const formulaire = document.getElementById("formulaireCategorie");
+    const nom = document.getElementById("nomCategorie");
+    const description = document.getElementById("descriptionCategorie");
+    const titreFormulaire = document.getElementById("titreFormulaire");
+    const boutonEnregistrer = document.getElementById("boutonEnregistrer");
+    const boutonAnnuler = document.getElementById("boutonAnnuler");
+    const message = document.getElementById("messageCategorie");
+
+    function normaliser(texte) {
+      return texte
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    function afficherMessage(texte) {
+      message.textContent = texte;
+      message.hidden = false;
+    }
+
+    function reinitialiserFormulaire() {
+      categorieModifiee = null;
+
+      formulaire.reset();
+      nom.setCustomValidity("");
+
+      titreFormulaire.textContent = "Ajouter une catégorie";
+      boutonEnregistrer.querySelector("span").textContent =
+        "Ajouter la catégorie";
+      boutonEnregistrer.querySelector("i").className = "bi bi-plus-lg";
+
+      boutonAnnuler.hidden = true;
+    }
+
+    function modifierCategorie(categorie) {
+      categorieModifiee = categorie.id;
+
+      nom.value = categorie.nom;
+      description.value = categorie.description;
+      nom.setCustomValidity("");
+
+      titreFormulaire.textContent = "Modifier la catégorie";
+      boutonEnregistrer.querySelector("span").textContent =
+        "Enregistrer les modifications";
+      boutonEnregistrer.querySelector("i").className = "bi bi-check-lg";
+
+      boutonAnnuler.hidden = false;
+      message.hidden = true;
+
+      nom.focus();
+    }
+
+    function supprimerCategorie(categorie) {
+      if (categorie.produits > 0) {
+        return;
+      }
+
+      if (!window.confirm("Voulez-vous supprimer cette catégorie ?")) {
+        return;
+      }
+
+      categories = categories.filter(function (element) {
+        return element.id !== categorie.id;
+      });
+
+      if (categorieModifiee === categorie.id) {
+        reinitialiserFormulaire();
+      }
+
+      afficherCategories();
+
+      afficherMessage(
+        "Catégorie supprimée dans cette démonstration."
+      );
+
+      recherche.focus();
+    }
+
+    function afficherCategories() {
+      liste.replaceChildren();
+
+      const texteRecherche = normaliser(recherche.value);
+
+      const resultats = categories.filter(function (categorie) {
+        return normaliser(categorie.nom).includes(texteRecherche);
+      });
+
+      resultats.forEach(function (categorie) {
+        const ligne = modele.content.firstElementChild.cloneNode(true);
+
+        ligne.querySelector(".sp-category-name").textContent =
+          categorie.nom;
+
+        ligne.querySelector(".sp-category-description").textContent =
+          categorie.description || "—";
+
+        ligne.querySelector(".sp-category-products").textContent =
+          categorie.produits;
+
+        const boutonModifier = ligne.querySelector(".sp-category-edit");
+        const boutonSupprimer = ligne.querySelector(".sp-category-delete");
+
+        boutonModifier.setAttribute(
+          "aria-label",
+          "Modifier la catégorie " + categorie.nom
+        );
+
+        boutonModifier.addEventListener("click", function () {
+          modifierCategorie(categorie);
+        });
+
+        boutonSupprimer.disabled = categorie.produits > 0;
+
+        boutonSupprimer.setAttribute(
+          "aria-label",
+          categorie.produits > 0
+            ? "Suppression indisponible : catégorie utilisée"
+            : "Supprimer la catégorie " + categorie.nom
+        );
+
+        boutonSupprimer.title = categorie.produits > 0
+          ? "Cette catégorie est utilisée par des produits"
+          : "Supprimer";
+
+        boutonSupprimer.addEventListener("click", function () {
+          supprimerCategorie(categorie);
+        });
+
+        liste.appendChild(ligne);
+      });
+
+      compteur.textContent =
+        resultats.length +
+        (resultats.length === 1 ? " catégorie" : " catégories");
+
+      if (resultats.length === 0) {
+        const ligne = document.createElement("tr");
+        const cellule = document.createElement("td");
+
+        cellule.colSpan = 4;
+        cellule.className = "sp-categories-empty";
+        cellule.textContent =
+          "Aucune catégorie ne correspond à votre recherche.";
+
+        ligne.appendChild(cellule);
+        liste.appendChild(ligne);
+      }
+    }
+
+    formulaire.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const nomSaisi = nom.value.trim();
+
+      if (nomSaisi === "") {
+        nom.setCustomValidity("Veuillez renseigner un nom.");
+        nom.reportValidity();
+        return;
+      }
+
+      const doublon = categories.some(function (categorie) {
+        return (
+          categorie.id !== categorieModifiee &&
+          normaliser(categorie.nom) === normaliser(nomSaisi)
+        );
+      });
+
+      if (doublon) {
+        nom.setCustomValidity("Ce nom de catégorie existe déjà.");
+        nom.reportValidity();
+        return;
+      }
+
+      if (categorieModifiee !== null) {
+        const categorie = categories.find(function (element) {
+          return element.id === categorieModifiee;
+        });
+
+        categorie.nom = nomSaisi;
+        categorie.description = description.value.trim();
+      } else {
+        categories.push({
+          id: prochainId++,
+          nom: nomSaisi,
+          description: description.value.trim(),
+          produits: 0
+        });
+      }
+
+      reinitialiserFormulaire();
+
+      recherche.value = "";
+      afficherCategories();
+
+      afficherMessage(
+        "Liste mise à jour pour la démonstration. " +
+        "L’enregistrement permanent sera ajouté avec PHP."
+      );
+    });
+
+    nom.addEventListener("input", function () {
+      nom.setCustomValidity("");
+    });
+
+    recherche.addEventListener("input", afficherCategories);
+
+    boutonAnnuler.addEventListener("click", function () {
+      reinitialiserFormulaire();
+      message.hidden = true;
+      nom.focus();
+    });
+
+    afficherCategories();
+  </script>
+
+</body>
+</html>
