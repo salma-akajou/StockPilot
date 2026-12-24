@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Magasiniers — StockPilot</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="sp-admin">
+
+  <!-- SIDEBAR -->
+  <aside
+    class="sp-sidebar offcanvas-lg offcanvas-start"
+    tabindex="-1"
+    id="sidebarAdmin"
+    aria-labelledby="titreSidebar"
+  >
+    <div class="sp-sidebar-heading">
+
+      <a class="sp-sidebar-brand" href="tableau-de-bord.html">
+        <span class="sp-sidebar-symbol" aria-hidden="true">
+          <i class="bi bi-box-seam"></i>
+          <i class="bi bi-arrow-up-right"></i>
+        </span>
+
+        <span>
+          <strong id="titreSidebar">Stock<span>Pilot</span></strong>
+          <small>Administration</small>
+        </span>
+      </a>
+
+      <button
+        class="btn-close btn-close-white d-lg-none"
+        type="button"
+        data-bs-dismiss="offcanvas"
+        data-bs-target="#sidebarAdmin"
+        aria-label="Fermer le menu"
+      ></button>
+
+    </div>
+
+    <nav class="sp-sidebar-nav" aria-label="Navigation administration">
+
+      <a class="sp-sidebar-link" href="tableau-de-bord.html">
+        <i class="bi bi-speedometer2" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="produits.html">
+        <i class="bi bi-box-seam" aria-hidden="true"></i>
+        <span>Produits</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="categories.html">
+        <i class="bi bi-layers" aria-hidden="true"></i>
+        <span>Catégories</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="fournisseurs.html">
+        <i class="bi bi-truck" aria-hidden="true"></i>
+        <span>Fournisseurs</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="historique.html">
+        <i class="bi bi-clock-history" aria-hidden="true"></i>
+        <span>Historique</span>
+      </a>
+
+      <a
+        class="sp-sidebar-link active"
+        href="magasiniers.html"
+        aria-current="page"
+      >
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Magasiniers</span>
+      </a>
+
+    </nav>
+
+    <div class="sp-sidebar-bottom">
+      <a class="sp-sidebar-link" href="profil.html">
+        <i class="bi bi-person" aria-hidden="true"></i>
+        <span>Mon profil</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="../public/connexion.html">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ESPACE PRINCIPAL -->
+  <div class="sp-admin-main">
+
+    <!-- BARRE SUPÉRIEURE -->
+    <header class="sp-topbar">
+
+      <div class="sp-topbar-left">
+        <button
+          type="button"
+          class="sp-menu-button d-lg-none"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#sidebarAdmin"
+          aria-controls="sidebarAdmin"
+          aria-label="Ouvrir le menu"
+        >
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <span>Administration</span>
+      </div>
+
+      <div class="sp-user">
+        <span class="sp-user-avatar" aria-hidden="true">MA</span>
+
+        <div>
+          <strong>Mehdi Amrani</strong>
+          <small>Administrateur</small>
+        </div>
+      </div>
+
+    </header>
+
+    <main class="sp-admin-content">
+
+      <!-- TITRE -->
+      <div class="sp-page-heading sp-staff-page-heading">
+
+        <div>
+          <h1>Magasiniers</h1>
+          <p>
+            Gérez les comptes des personnes qui enregistrent
+            les entrées et les sorties de stock.
+          </p>
+        </div>
+
+        <a
+          href="ajouter-magasinier.html"
+          class="sp-button sp-button-primary"
+        >
+          <i class="bi bi-plus-lg" aria-hidden="true"></i>
+          Ajouter un magasinier
+        </a>
+
+      </div>
+
+      <!-- RECHERCHE ET FILTRE -->
+      <section class="sp-staff-filters" aria-label="Recherche et filtre">
+
+        <div class="row g-3 align-items-end">
+
+          <div class="col-md-8 col-lg-9">
+            <label for="recherche" class="visually-hidden">
+              Rechercher par nom ou e-mail
+            </label>
+
+            <div class="sp-staff-search">
+              <i class="bi bi-search" aria-hidden="true"></i>
+
+              <input
+                type="search"
+                id="recherche"
+                name="recherche"
+                class="form-control sp-staff-control"
+                placeholder="Rechercher par nom ou e-mail..."
+              >
+            </div>
+          </div>
+
+          <div class="col-md-4 col-lg-3">
+            <label for="etat" class="sp-staff-label">
+              État du compte
+            </label>
+
+            <select
+              id="etat"
+              name="etat"
+              class="form-select sp-staff-control"
+            >
+              <option value="">Tous les comptes</option>
+              <option value="1">Actifs</option>
+              <option value="0">Désactivés</option>
+            </select>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- LISTE DES MAGASINIERS -->
+      <section class="sp-staff-panel" aria-labelledby="staffTitle">
+
+        <div class="sp-staff-heading">
+          <h2 id="staffTitle">Liste des magasiniers</h2>
+          <span class="sp-staff-count">3 magasiniers</span>
+        </div>
+
+        <div class="table-responsive">
+
+          <table class="table align-middle sp-staff-table mb-0">
+
+            <caption class="visually-hidden">
+              Coordonnées et état des comptes des magasiniers.
+            </caption>
+
+            <thead>
+              <tr>
+                <th scope="col">Magasinier</th>
+                <th scope="col">Adresse e-mail</th>
+                <th scope="col">Date de création</th>
+                <th scope="col" class="text-center">État du compte</th>
+                <th scope="col" class="text-center">Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <!-- MAGASINIER ACTIF -->
+              <tr>
+                <td>
+                  <div class="sp-staff-person">
+                    <span class="sp-staff-avatar" aria-hidden="true">
+                      KB
+                    </span>
+
+                    <strong>Karim Benali</strong>
+                  </div>
+                </td>
+
+                <td>
+                  <a
+                    href="mailto:karim.benali@example.fr"
+                    class="sp-staff-email"
+                  >
+                    karim.benali@example.fr
+                  </a>
+                </td>
+
+                <td>
+                  <time datetime="2026-11-12">12/11/2026</time>
+                </td>
+
+                <td class="text-center">
+                  <span class="sp-staff-status sp-staff-status-active">
+                    Actif
+                  </span>
+                </td>
+
+                <td>
+                  <div class="sp-staff-actions">
+
+                    <a
+                      href="modifier-magasinier.html?id=1"
+                      class="sp-staff-action sp-staff-action-edit"
+                      aria-label="Modifier le compte de Karim Benali"
+                      title="Modifier"
+                    >
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+
+                    <button
+                      type="button"
+                      class="sp-staff-action sp-staff-action-deactivate"
+                      aria-label="Désactiver le compte de Karim Benali"
+                      title="Désactiver le compte"
+                    >
+                      <i class="bi bi-power" aria-hidden="true"></i>
+                    </button>
+
+                  </div>
+                </td>
+              </tr>
+
+              <!-- MAGASINIÈRE ACTIVE -->
+              <tr>
+                <td>
+                  <div class="sp-staff-person">
+                    <span class="sp-staff-avatar" aria-hidden="true">
+                      SI
+                    </span>
+
+                    <strong>Salma Idrissi</strong>
+                  </div>
+                </td>
+
+                <td>
+                  <a
+                    href="mailto:salma.idrissi@example.fr"
+                    class="sp-staff-email"
+                  >
+                    salma.idrissi@example.fr
+                  </a>
+                </td>
+
+                <td>
+                  <time datetime="2026-11-18">18/11/2026</time>
+                </td>
+
+                <td class="text-center">
+                  <span class="sp-staff-status sp-staff-status-active">
+                    Actif
+                  </span>
+                </td>
+
+                <td>
+                  <div class="sp-staff-actions">
+
+                    <a
+                      href="modifier-magasinier.html?id=2"
+                      class="sp-staff-action sp-staff-action-edit"
+                      aria-label="Modifier le compte de Salma Idrissi"
+                      title="Modifier"
+                    >
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+
+                    <button
+                      type="button"
+                      class="sp-staff-action sp-staff-action-deactivate"
+                      aria-label="Désactiver le compte de Salma Idrissi"
+                      title="Désactiver le compte"
+                    >
+                      <i class="bi bi-power" aria-hidden="true"></i>
+                    </button>
+
+                  </div>
+                </td>
+              </tr>
+
+              <!-- MAGASINIER DÉSACTIVÉ -->
+              <tr>
+                <td>
+                  <div class="sp-staff-person">
+                    <span class="sp-staff-avatar" aria-hidden="true">
+                      YL
+                    </span>
+
+                    <strong>Yassine Laurent</strong>
+                  </div>
+                </td>
+
+                <td>
+                  <a
+                    href="mailto:yassine.laurent@example.fr"
+                    class="sp-staff-email"
+                  >
+                    yassine.laurent@example.fr
+                  </a>
+                </td>
+
+                <td>
+                  <time datetime="2026-09-02">02/09/2026</time>
+                </td>
+
+                <td class="text-center">
+                  <span class="sp-staff-status sp-staff-status-inactive">
+                    Désactivé
+                  </span>
+                </td>
+
+                <td>
+                  <div class="sp-staff-actions">
+
+                    <a
+                      href="modifier-magasinier.html?id=3"
+                      class="sp-staff-action sp-staff-action-edit"
+                      aria-label="Modifier le compte de Yassine Laurent"
+                      title="Modifier"
+                    >
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+
+                    <button
+                      type="button"
+                      class="sp-staff-action sp-staff-action-activate"
+                      aria-label="Réactiver le compte de Yassine Laurent"
+                      title="Réactiver le compte"
+                    >
+                      <i class="bi bi-power" aria-hidden="true"></i>
+                    </button>
+
+                  </div>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+
+        </div>
+      </section>
+
+      <footer class="sp-admin-footer">
+        StockPilot · Administration
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -2937,3 +2937,358 @@ select.sp-history-control {
     font-size: 11px;
   }
 }
+
+/* =========================================
+   STOCKPILOT — GESTION DES MAGASINIERS
+   ========================================= */
+
+/* Titre et bouton d'ajout */
+
+.sp-staff-page-heading {
+  align-items: center;
+}
+
+.sp-staff-page-heading > div {
+  min-width: 0;
+}
+
+.sp-staff-page-heading > .sp-button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Recherche et filtre */
+
+.sp-staff-filters {
+  margin-bottom: 25px;
+  padding: 20px;
+  border: 1px solid #d8dde5;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgb(23 43 77 / 2.5%);
+}
+
+.sp-staff-label {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--sp-navy);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.sp-staff-control {
+  min-height: 45px;
+  padding: 11px 13px;
+  border: 1px solid #c3ccdc;
+  border-radius: 7px;
+  background-color: #fff;
+  color: var(--sp-text);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+select.sp-staff-control {
+  padding-right: 36px;
+}
+
+.sp-staff-control::placeholder {
+  color: #8791a1;
+}
+
+.sp-staff-control:focus {
+  border-color: var(--sp-navy);
+  color: var(--sp-text);
+  box-shadow: 0 0 0 3px rgb(23 43 77 / 8%);
+}
+
+.sp-staff-search {
+  position: relative;
+}
+
+.sp-staff-search > i {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  z-index: 1;
+  color: var(--sp-navy);
+  font-size: 17px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.sp-staff-search .sp-staff-control {
+  padding-left: 41px;
+}
+
+/* Carte du tableau */
+
+.sp-staff-panel {
+  overflow: hidden;
+  padding: 21px 18px 5px;
+  border: 1px solid #d8dde5;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgb(23 43 77 / 2.5%);
+}
+
+.sp-staff-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 23px;
+  padding: 0 3px;
+}
+
+.sp-staff-heading h2 {
+  position: relative;
+  margin: 0;
+  padding-left: 17px;
+  color: var(--sp-navy);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.6px;
+}
+
+.sp-staff-heading h2::before {
+  content: "";
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  left: 0;
+  width: 5px;
+  border-radius: 4px;
+  background: var(--sp-amber);
+}
+
+.sp-staff-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #fff0d4;
+  color: #925300;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+/* Tableau */
+
+.sp-staff-table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--sp-text);
+  --bs-table-border-color: #dce2eb;
+
+  min-width: 0;
+  font-size: 12px;
+}
+
+.sp-staff-table thead th {
+  padding: 13px 10px;
+  border-bottom: 0;
+  background: #edf1f7;
+  color: var(--sp-navy);
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.sp-staff-table thead th:first-child {
+  border-radius: 7px 0 0 7px;
+}
+
+.sp-staff-table thead th:last-child {
+  border-radius: 0 7px 7px 0;
+}
+
+.sp-staff-table tbody td {
+  height: 88px;
+  padding: 14px 10px;
+  vertical-align: middle;
+  line-height: 1.6;
+}
+
+.sp-staff-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.sp-staff-table tbody td:first-child {
+  min-width: 170px;
+}
+
+.sp-staff-table tbody td:nth-child(2) {
+  min-width: 190px;
+}
+
+.sp-staff-table tbody td:nth-child(3) {
+  white-space: nowrap;
+}
+
+.sp-staff-table tbody td:last-child {
+  min-width: 100px;
+}
+
+/* Nom et initiales */
+
+.sp-staff-person {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.sp-staff-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: #d9eaff;
+  color: var(--sp-navy);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.sp-staff-person strong {
+  color: var(--sp-navy);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.sp-staff-email {
+  color: var(--sp-text);
+  text-decoration: none;
+}
+
+.sp-staff-email:hover {
+  color: #925300;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* État du compte */
+
+.sp-staff-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 73px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.sp-staff-status-active {
+  background: #dcf1df;
+  color: #286136;
+}
+
+.sp-staff-status-inactive {
+  background: #e8ebf0;
+  color: #59616e;
+}
+
+/* Icônes d'action */
+
+.sp-staff-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.sp-staff-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: #fff;
+  font-size: 18px;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sp-staff-action-edit {
+  border-color: #a5b1c3;
+  color: var(--sp-navy);
+}
+
+.sp-staff-action-edit:hover {
+  border-color: var(--sp-navy);
+  background: #edf1f7;
+  color: var(--sp-navy);
+}
+
+.sp-staff-action-deactivate {
+  border-color: var(--sp-amber);
+  color: #bd730d;
+}
+
+.sp-staff-action-deactivate:hover {
+  background: #fff4df;
+  color: #995900;
+}
+
+.sp-staff-action-activate {
+  border-color: #438b50;
+  color: #28713a;
+}
+
+.sp-staff-action-activate:hover {
+  background: #e8f5ea;
+  color: #205c2f;
+}
+
+.sp-staff-action:focus-visible {
+  outline: 2px solid var(--sp-amber);
+  outline-offset: 3px;
+}
+
+/* Adaptation */
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .sp-staff-page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .sp-staff-page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 17px;
+  }
+
+  .sp-staff-filters {
+    padding: 17px;
+  }
+
+  .sp-staff-panel {
+    padding: 18px 14px 4px;
+  }
+
+  .sp-staff-heading {
+    gap: 11px;
+    margin-bottom: 19px;
+  }
+
+  .sp-staff-heading h2 {
+    font-size: 19px;
+  }
+}
