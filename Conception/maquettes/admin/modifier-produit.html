@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Modifier le produit — StockPilot</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="sp-admin">
+
+  <!-- SIDEBAR -->
+  <aside
+    class="sp-sidebar offcanvas-lg offcanvas-start"
+    tabindex="-1"
+    id="sidebarAdmin"
+    aria-labelledby="titreSidebar"
+  >
+    <div class="sp-sidebar-heading">
+
+      <a class="sp-sidebar-brand" href="tableau-de-bord.html">
+        <span class="sp-sidebar-symbol" aria-hidden="true">
+          <i class="bi bi-box-seam"></i>
+          <i class="bi bi-arrow-up-right"></i>
+        </span>
+
+        <span>
+          <strong id="titreSidebar">Stock<span>Pilot</span></strong>
+          <small>Administration</small>
+        </span>
+      </a>
+
+      <button
+        class="btn-close btn-close-white d-lg-none"
+        type="button"
+        data-bs-dismiss="offcanvas"
+        data-bs-target="#sidebarAdmin"
+        aria-label="Fermer le menu"
+      ></button>
+
+    </div>
+
+    <nav class="sp-sidebar-nav" aria-label="Navigation administration">
+
+      <a class="sp-sidebar-link" href="tableau-de-bord.html">
+        <i class="bi bi-speedometer2" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a
+        class="sp-sidebar-link active"
+        href="produits.html"
+        aria-current="page"
+      >
+        <i class="bi bi-box-seam" aria-hidden="true"></i>
+        <span>Produits</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="categories.html">
+        <i class="bi bi-layers" aria-hidden="true"></i>
+        <span>Catégories</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="fournisseurs.html">
+        <i class="bi bi-truck" aria-hidden="true"></i>
+        <span>Fournisseurs</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="historique.html">
+        <i class="bi bi-clock-history" aria-hidden="true"></i>
+        <span>Historique</span>
+      </a>
+
+      <a class="sp-sidebar-link" href="magasiniers.html">
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Magasiniers</span>
+      </a>
+
+    </nav>
+
+    <div class="sp-sidebar-bottom">
+      <a class="sp-sidebar-link" href="../public/connexion.html">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <div class="sp-admin-main">
+
+    <!-- BARRE SUPÉRIEURE -->
+    <header class="sp-topbar">
+
+      <div class="sp-topbar-left">
+        <button
+          class="sp-menu-button d-lg-none"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#sidebarAdmin"
+          aria-controls="sidebarAdmin"
+          aria-label="Ouvrir le menu"
+        >
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <span>Administration</span>
+      </div>
+
+      <div class="sp-user">
+        <span class="sp-user-avatar" aria-hidden="true">MA</span>
+
+        <div>
+          <strong>Mehdi Amrani</strong>
+          <small>Administrateur</small>
+        </div>
+      </div>
+
+    </header>
+
+    <main class="sp-admin-content">
+
+      <a class="sp-form-back" href="detail-produit.html">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+        Retour au produit
+      </a>
+
+      <div class="sp-page-heading">
+        <div>
+          <h1>Modifier le produit</h1>
+          <p>Mettez à jour la fiche de cette fourniture.</p>
+        </div>
+      </div>
+
+      <!-- FORMULAIRE -->
+      <form
+        class="sp-product-form"
+        id="formulaireProduit"
+        method="post"
+        enctype="multipart/form-data"
+      >
+
+        <div class="row g-4">
+
+          <!-- INFORMATIONS -->
+          <section
+            class="col-lg-8"
+            aria-labelledby="titreInformations"
+          >
+            <h2 class="sp-form-section-title" id="titreInformations">
+              Informations du produit
+            </h2>
+
+            <div class="row g-3">
+
+              <div class="col-md-6">
+                <label class="sp-form-label" for="reference">
+                  Référence <span>*</span>
+                </label>
+
+                <input
+                  class="form-control sp-form-control"
+                  type="text"
+                  id="reference"
+                  name="reference"
+                  value="CAR-001"
+                  required
+                >
+              </div>
+
+              <div class="col-md-6">
+                <label class="sp-form-label" for="nom">
+                  Nom du produit <span>*</span>
+                </label>
+
+                <input
+                  class="form-control sp-form-control"
+                  type="text"
+                  id="nom"
+                  name="nom"
+                  value="Carton petit format"
+                  required
+                >
+              </div>
+
+              <div class="col-md-6">
+                <label class="sp-form-label" for="categorie">
+                  Catégorie <span>*</span>
+                </label>
+
+                <select
+                  class="form-select sp-form-control"
+                  id="categorie"
+                  name="id_categorie"
+                  required
+                >
+                  <option value="">Choisir une catégorie</option>
+                  <option value="1" selected>Cartons</option>
+                  <option value="2">Enveloppes</option>
+                  <option value="3">Protection</option>
+                  <option value="4">Fermeture</option>
+                  <option value="5">Étiquetage</option>
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label class="sp-form-label" for="unite">
+                  Unité de comptage <span>*</span>
+                </label>
+
+                <select
+                  class="form-select sp-form-control"
+                  id="unite"
+                  name="unite"
+                  required
+                >
+                  <option value="">Choisir une unité</option>
+                  <option value="UNITE" selected>Unité</option>
+                  <option value="PAQUET">Paquet</option>
+                  <option value="ROULEAU">Rouleau</option>
+                  <option value="BOITE">Boîte</option>
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label class="sp-form-label" for="seuilAlerte">
+                  Seuil d’alerte <span>*</span>
+                </label>
+
+                <input
+                  class="form-control sp-form-control"
+                  type="number"
+                  id="seuilAlerte"
+                  name="seuil_alerte"
+                  min="0"
+                  step="1"
+                  value="20"
+                  aria-describedby="aideSeuil"
+                  required
+                >
+              </div>
+
+              <div class="col-12">
+                <p class="sp-form-help sp-product-threshold-help" id="aideSeuil">
+                  Le stock est signalé comme faible lorsqu’il est
+                  supérieur à zéro et inférieur ou égal à ce seuil.
+                </p>
+              </div>
+
+              <div class="col-12">
+                <label class="sp-form-label" for="description">
+                  Description <span>*</span>
+                </label>
+
+                <textarea
+                  class="form-control sp-form-control"
+                  id="description"
+                  name="description"
+                  rows="4"
+                  required
+                >Carton compact en kraft, adapté à la préparation et à l’expédition de petits colis.</textarea>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- PHOTO -->
+          <section
+            class="col-lg-4 sp-product-photo-section"
+            aria-labelledby="titrePhoto"
+          >
+            <h2 class="sp-form-section-title" id="titrePhoto">
+              Photo du produit
+            </h2>
+
+            <p class="sp-product-photo-optional">(facultatif)</p>
+
+            <label class="visually-hidden" for="photo">
+              Choisir une nouvelle photo du produit
+            </label>
+
+            <input
+              class="form-control sp-form-control sp-form-file"
+              type="file"
+              id="photo"
+              name="photo"
+              accept="image/jpeg,image/png,image/webp"
+              aria-describedby="aidePhoto"
+            >
+
+            <div class="sp-product-photo-preview">
+
+              <i
+                class="bi bi-image"
+                id="iconePhoto"
+                aria-hidden="true"
+                hidden
+              ></i>
+
+              <img
+                id="apercuPhoto"
+                src="../assets/images/carton-petit.png"
+                alt="Aperçu de la photo actuelle"
+              >
+
+            </div>
+
+            <p class="sp-product-photo-caption">Photo actuelle</p>
+
+            <p class="sp-form-help text-center" id="aidePhoto">
+              Formats JPG, PNG ou WebP.
+            </p>
+
+          </section>
+
+        </div>
+
+        <!-- INFORMATION SUR LE STOCK -->
+        <div class="sp-product-stock-note">
+          <i class="bi bi-info-circle" aria-hidden="true"></i>
+
+          <p>
+            Le stock disponible (12 unités) est calculé à partir des
+            entrées et des sorties enregistrées. Il ne peut pas être
+            modifié depuis cette fiche.
+          </p>
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="sp-form-actions">
+          <a class="sp-button sp-button-outline" href="detail-produit.html">
+            Annuler
+          </a>
+
+          <button class="sp-button sp-button-primary" type="submit">
+            <i class="bi bi-check-lg" aria-hidden="true"></i>
+            Enregistrer les modifications
+          </button>
+        </div>
+
+        <p
+          class="sp-form-message"
+          id="messageProduit"
+          role="status"
+          hidden
+        ></p>
+
+      </form>
+
+      <footer class="sp-admin-footer">
+        StockPilot · Administration
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // APERÇU DE LA PHOTO
+    const champPhoto = document.getElementById("photo");
+    const apercuPhoto = document.getElementById("apercuPhoto");
+    const iconePhoto = document.getElementById("iconePhoto");
+    const photoActuelle = apercuPhoto.src;
+
+    const formatsAcceptes = [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ];
+
+    let urlPhoto = null;
+
+    champPhoto.addEventListener("change", function () {
+      champPhoto.setCustomValidity("");
+
+      if (urlPhoto) {
+        URL.revokeObjectURL(urlPhoto);
+        urlPhoto = null;
+      }
+
+      const fichier = champPhoto.files[0];
+
+      // Aucune nouvelle photo : on garde la photo actuelle affichée.
+      if (!fichier) {
+        apercuPhoto.src = photoActuelle;
+        apercuPhoto.hidden = false;
+        iconePhoto.hidden = true;
+        return;
+      }
+
+      if (!formatsAcceptes.includes(fichier.type)) {
+        champPhoto.setCustomValidity(
+          "Choisissez une photo au format JPG, PNG ou WebP."
+        );
+
+        champPhoto.reportValidity();
+        return;
+      }
+
+      urlPhoto = URL.createObjectURL(fichier);
+      apercuPhoto.src = urlPhoto;
+      apercuPhoto.hidden = false;
+      iconePhoto.hidden = true;
+    });
+
+    // MAQUETTE : PAS ENCORE D’ENREGISTREMENT EN BASE
+    const formulaire = document.getElementById("formulaireProduit");
+    const message = document.getElementById("messageProduit");
+
+    formulaire.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      if (!formulaire.reportValidity()) {
+        return;
+      }
+
+      message.hidden = false;
+      message.textContent =
+        "Maquette : le formulaire est valide. " +
+        "L’unicité de la référence et l’enregistrement des modifications " +
+        "seront traités avec PHP.";
+    });
+  </script>
+
+</body>
+</html>
