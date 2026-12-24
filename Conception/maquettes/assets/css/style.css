@@ -3292,3 +3292,174 @@ select.sp-staff-control {
     font-size: 19px;
   }
 }
+
+/* =========================================
+   STOCKPILOT — AJOUTER UN MAGASINIER
+   ========================================= */
+
+.sp-staff-form-card {
+  overflow: hidden;
+  border: 1px solid #cdd5e1;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgb(23 43 77 / 2.5%);
+}
+
+.sp-staff-form-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 25px;
+  border-bottom: 1px solid #eee4d6;
+  background: #fff6e7;
+}
+
+.sp-staff-form-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  background: #ffebc8;
+  color: #c37a12;
+  font-size: 25px;
+}
+
+.sp-staff-form-heading h2 {
+  margin: 0;
+  color: var(--sp-navy);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.5px;
+}
+
+.sp-staff-form {
+  padding: 27px 25px 24px;
+}
+
+/* Affichage du mot de passe */
+
+.sp-staff-password {
+  position: relative;
+}
+
+.sp-staff-password .sp-form-control {
+  padding-right: 49px;
+}
+
+.sp-staff-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #687286;
+  font-size: 20px;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.sp-staff-password-toggle:hover {
+  background: #edf1f7;
+  color: var(--sp-navy);
+}
+
+.sp-staff-password-toggle:focus-visible {
+  outline: 2px solid var(--sp-amber);
+  outline-offset: 2px;
+}
+
+/* Bas du formulaire */
+
+.sp-staff-form-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid #e1e6ed;
+}
+
+.sp-staff-required-note {
+  margin: 0;
+  color: var(--sp-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.sp-staff-required-note > span {
+  color: #b44c34;
+  font-weight: 800;
+}
+
+.sp-staff-form-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Message de démonstration */
+
+.sp-staff-form-message {
+  margin: 20px 0 0;
+  padding: 13px 15px;
+  border: 1px solid #d8dde5;
+  border-radius: 7px;
+  background: #f1f4f8;
+  color: var(--sp-navy);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.sp-staff-form-message[hidden] {
+  display: none;
+}
+
+/* Téléphone */
+
+@media (max-width: 767.98px) {
+  .sp-staff-form-heading {
+    gap: 11px;
+    padding: 18px 16px;
+  }
+
+  .sp-staff-form-heading h2 {
+    font-size: 18px;
+  }
+
+  .sp-staff-form-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 22px;
+  }
+
+  .sp-staff-form {
+    padding: 23px 16px 20px;
+  }
+
+  .sp-staff-form-bottom {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .sp-staff-form-buttons {
+    width: 100%;
+  }
+
+  .sp-staff-form-buttons > .sp-button {
+    flex: 1;
+  }
+}
