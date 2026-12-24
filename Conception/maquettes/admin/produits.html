@@ -171,7 +171,7 @@
       >
         <div class="row g-3 align-items-end">
 
-          <div class="col-lg-4">
+          <div class="col-lg-6">
             <label class="visually-hidden" for="rechercheProduit">
               Rechercher par nom ou référence
             </label>
@@ -222,22 +222,6 @@
               <option value="SUFFISANT">Stock suffisant</option>
               <option value="FAIBLE">Stock faible</option>
               <option value="RUPTURE">Rupture de stock</option>
-            </select>
-          </div>
-
-          <div class="col-lg-2 col-sm-6">
-            <label class="sp-products-label" for="filtreEtat">
-              État
-            </label>
-
-            <select
-              class="form-select sp-products-control"
-              id="filtreEtat"
-              aria-controls="tableauProduits"
-            >
-              <option value="">Tous les états</option>
-              <option value="ACTIF">Actif</option>
-              <option value="ARCHIVE">Archivé</option>
             </select>
           </div>
 
@@ -705,7 +689,6 @@
     const recherche = document.getElementById("rechercheProduit");
     const filtreCategorie = document.getElementById("filtreCategorie");
     const filtreSituation = document.getElementById("filtreSituation");
-    const filtreEtat = document.getElementById("filtreEtat");
 
     const lignes = document.querySelectorAll(".sp-product-row");
     const compteur = document.getElementById("compteurProduits");
@@ -741,15 +724,10 @@
           filtreSituation.value === "" ||
           ligne.dataset.situation === filtreSituation.value;
 
-        const correspondEtat =
-          filtreEtat.value === "" ||
-          ligne.dataset.etat === filtreEtat.value;
-
         const afficher =
           correspondRecherche &&
           correspondCategorie &&
-          correspondSituation &&
-          correspondEtat;
+          correspondSituation;
 
         ligne.hidden = !afficher;
 
@@ -768,7 +746,6 @@
     recherche.addEventListener("input", filtrerProduits);
     filtreCategorie.addEventListener("change", filtrerProduits);
     filtreSituation.addEventListener("change", filtrerProduits);
-    filtreEtat.addEventListener("change", filtrerProduits);
 
     filtrerProduits();
 
