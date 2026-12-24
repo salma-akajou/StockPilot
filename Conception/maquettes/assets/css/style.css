@@ -1351,15 +1351,35 @@ select.sp-products-control {
   border-radius: 7px;
   background: #fff;
   color: var(--sp-navy);
+  font-family: inherit;
   font-size: 18px;
   line-height: 1;
   text-decoration: none;
+  cursor: pointer;
   transition: background 0.2s;
 }
 
 .sp-products-action:hover {
   background: #edf1f7;
   color: var(--sp-navy-dark);
+}
+
+.sp-products-action-delete:hover {
+  border-color: #a22b35;
+  background: #fbdde1;
+  color: #a22b35;
+}
+
+.sp-products-action[disabled] {
+  border-color: #cdd5e1;
+  background: #fff;
+  color: var(--sp-muted);
+  cursor: not-allowed;
+}
+
+.sp-products-action[disabled]:hover {
+  background: #fff;
+  color: var(--sp-muted);
 }
 
 /* Aucun résultat */
@@ -1632,6 +1652,22 @@ textarea.sp-form-control {
 .sp-button-outline:hover {
   background: #edf1f7;
   color: var(--sp-navy-dark);
+}
+
+.sp-button[disabled] {
+  border-color: #cdd5e1;
+  background: #fff;
+  color: var(--sp-muted);
+  cursor: not-allowed;
+}
+
+.sp-button[disabled]:hover {
+  background: #fff;
+  color: var(--sp-muted);
+}
+
+.sp-button[disabled] > i {
+  color: var(--sp-muted);
 }
 
 /* Message de démonstration */

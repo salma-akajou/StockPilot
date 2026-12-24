@@ -304,6 +304,16 @@
                     >
                       <i class="bi bi-pencil" aria-hidden="true"></i>
                     </a>
+
+                    <button
+                      class="sp-products-action sp-products-action-delete"
+                      type="button"
+                      disabled
+                      aria-label="Supprimer Carton petit format"
+                      title="Suppression impossible : des mouvements sont déjà enregistrés pour ce produit."
+                    >
+                      <i class="bi bi-trash" aria-hidden="true"></i>
+                    </button>
                   </div>
                 </td>
               </tr>
@@ -355,6 +365,16 @@
                     >
                       <i class="bi bi-pencil" aria-hidden="true"></i>
                     </a>
+
+                    <button
+                      class="sp-products-action sp-products-action-delete"
+                      type="button"
+                      disabled
+                      aria-label="Supprimer Ruban adhésif kraft"
+                      title="Suppression impossible : des mouvements sont déjà enregistrés pour ce produit."
+                    >
+                      <i class="bi bi-trash" aria-hidden="true"></i>
+                    </button>
                   </div>
                 </td>
               </tr>
@@ -406,6 +426,16 @@
                     >
                       <i class="bi bi-pencil" aria-hidden="true"></i>
                     </a>
+
+                    <button
+                      class="sp-products-action sp-products-action-delete"
+                      type="button"
+                      disabled
+                      aria-label="Supprimer Enveloppe matelassée"
+                      title="Suppression impossible : des mouvements sont déjà enregistrés pour ce produit."
+                    >
+                      <i class="bi bi-trash" aria-hidden="true"></i>
+                    </button>
                   </div>
                 </td>
               </tr>
@@ -457,6 +487,16 @@
                     >
                       <i class="bi bi-pencil" aria-hidden="true"></i>
                     </a>
+
+                    <button
+                      class="sp-products-action sp-products-action-delete"
+                      type="button"
+                      disabled
+                      aria-label="Supprimer Papier bulle"
+                      title="Suppression impossible : des mouvements sont déjà enregistrés pour ce produit."
+                    >
+                      <i class="bi bi-trash" aria-hidden="true"></i>
+                    </button>
                   </div>
                 </td>
               </tr>
@@ -508,6 +548,16 @@
                     >
                       <i class="bi bi-pencil" aria-hidden="true"></i>
                     </a>
+
+                    <button
+                      class="sp-products-action sp-products-action-delete"
+                      type="button"
+                      data-produit="Étiquettes Fragile"
+                      aria-label="Supprimer Étiquettes Fragile"
+                      title="Supprimer"
+                    >
+                      <i class="bi bi-trash" aria-hidden="true"></i>
+                    </button>
                   </div>
                 </td>
               </tr>
@@ -561,6 +611,16 @@
                     >
                       <i class="bi bi-pencil" aria-hidden="true"></i>
                     </a>
+
+                    <button
+                      class="sp-products-action sp-products-action-delete"
+                      type="button"
+                      disabled
+                      aria-label="Supprimer Carton moyen format"
+                      title="Suppression impossible : des mouvements sont déjà enregistrés pour ce produit."
+                    >
+                      <i class="bi bi-trash" aria-hidden="true"></i>
+                    </button>
                   </div>
                 </td>
               </tr>
@@ -577,6 +637,13 @@
           </table>
         </div>
       </div>
+
+      <p
+        class="sp-form-message"
+        id="messageProduits"
+        role="status"
+        hidden
+      ></p>
 
       <footer class="sp-admin-footer">
         StockPilot · Administration
@@ -662,6 +729,27 @@
         if (photo.complete && photo.naturalWidth === 0) {
           masquerPhoto();
         }
+      });
+
+    // SUPPRESSION D’UN PRODUIT (MAQUETTE)
+    const messageProduits = document.getElementById("messageProduits");
+
+    document.querySelectorAll(".sp-products-action-delete:not([disabled])")
+      .forEach(function (bouton) {
+        bouton.addEventListener("click", function () {
+          const nom = bouton.dataset.produit;
+
+          const confirmation = window.confirm(
+            "Supprimer définitivement \"" + nom + "\" ?"
+          );
+
+          if (confirmation) {
+            messageProduits.hidden = false;
+            messageProduits.textContent =
+              "Maquette : la suppression de \"" + nom +
+              "\" sera traitée avec PHP.";
+          }
+        });
       });
   </script>
 
